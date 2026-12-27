@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Astra Agro Trade — Nutrition & Fourrages d'Exportation</title>
+  <style>
+    :root {
+      --vert: #1b5e3a;
+      --vert-fonce: #0f3822;
+      --sable: #efe6d2;
+      --or: #d97706;
+      --texte: #16201a;
+      --muted: #4e5d54;
+      --fond: #f6f8f7;
+      --carte: #ffffff;
+      --bord: #dce5df;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--texte); background: var(--fond); line-height: 1.55; }
+    header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--bord); padding: 12px 5%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-weight: 800; letter-spacing: .08em; color: var(--vert-fonce); font-size: 1rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 16px; }
+    nav a { text-decoration: none; color: var(--texte); font-size: .92rem; font-weight: 500; }
+    nav a:hover { color: var(--vert); }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lang-btn { border: 1px solid var(--bord); background: #fff; padding: 6px 10px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: .82rem; }
+    .lang-btn.active { background: var(--vert-fonce); color: #fff; border-color: var(--vert-fonce); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--or); color: #fff; padding: 11px 18px; border-radius: 7px; text-decoration: none; font-weight: 700; border: 0; cursor: pointer; font-size: .92rem; }
+    .btn:hover { filter: brightness(1.06); }
+    .btn-ghost { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+    .hero { background: linear-gradient(125deg, var(--vert-fonce) 0%, var(--vert) 60%, #2a784d 100%); color: #fff; padding: 52px 5%; }
+    .hero-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center; }
+    .badge { display: inline-block; background: rgba(239,230,210,.18); border: 1px solid rgba(239,230,210,.4); color: var(--sable); padding: 5px 12px; border-radius: 999px; font-size: .82rem; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.12; margin-bottom: 14px; }
+    .hero p { color: rgba(255,255,255,.92); font-size: 1.02rem; margin-bottom: 22px; max-width: 58ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-visual { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); border-radius: 14px; padding: 14px; }
+    .hero-visual svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+    .kpis { max-width: 1240px; margin: -24px auto 0; padding: 0 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; position: relative; z-index: 5; }
+    .kpi { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 16px 18px; box-shadow: 0 8px 24px rgba(15,56,34,.06); }
+    .kpi strong { display: block; font-size: 1.05rem; color: var(--vert-fonce); margin-bottom: 4px; }
+    .kpi span { color: var(--muted); font-size: .9rem; }
+    section { max-width: 1240px; margin: 0 auto; padding: 56px 5%; }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head h2 { font-size: clamp(1.55rem, 2.5vw, 2.1rem); color: var(--vert-fonce); margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); max-width: 66ch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .card { background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .card-media svg { width: 100%; height: 170px; display: block; }
+    .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .card-body h3 { color: var(--vert-fonce); font-size: 1.1rem; }
+    .card-body p { color: var(--muted); font-size: .93rem; }
+    .tag { align-self: flex-start; font-size: .78rem; font-weight: 700; color: var(--vert); background: #e8f2ec; padding: 4px 10px; border-radius: 999px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .step { background: var(--carte); border: 1px solid var(--bord); border-left: 4px solid var(--or); border-radius: 10px; padding: 16px; }
+    .step .num { font-weight: 800; color: var(--or); font-size: .85rem; margin-bottom: 4px; }
+    details { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+    summary { font-weight: 700; cursor: pointer; color: var(--vert-fonce); }
+    details p { margin-top: 8px; color: var(--muted); font-size: .93rem; }
+    .contact-box { display: grid; grid-template-columns: 1fr 1.2fr; gap: 22px; background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 24px; }
+    form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    input, select, textarea { width: 100%; padding: 11px 12px; border: 1px solid #c6d2ca; border-radius: 8px; font-size: .93rem; background: #fff; }
+    textarea { grid-column: 1 / -1; min-height: 105px; }
+    .full { grid-column: 1 / -1; }
+    .status { margin-top: 8px; font-weight: 600; color: var(--vert); min-height: 22px; }
+    footer { background: var(--vert-fonce); color: #dce8e1; padding: 28px 5%; text-align: center; font-size: .9rem; }
+    @media (max-width: 900px) {
+      .hero-grid, .contact-box { grid-template-columns: 1fr; }
+      form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">ASTRA AGRO TRADE</div>
+    <nav>
+      <a href="#offre" data-i18n="nav_offer">Offre</a>
+      <a href="#nutrition" data-i18n="nav_nutrition">Nutrition</a>
+      <a href="#logistique" data-i18n="nav_logistics">Logistique</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="controls">
+      <button class="lang-btn active" data-lang="fr">FR</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="ar">العربية</button>
+      <a class="btn" href="#contact" data-i18n="cta_prequal">Pré-qualification</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="badge" data-i18n="badge">Corridor B2B • Côte d'Ivoire → Golfe</span>
+        <h1 data-i18n="hero_title">Nutrition et fourrages d'exportation dédiés aux chameaux</h1>
+        <p data-i18n="hero_sub">Approvisionnement coopératif calibré, pressage haute densité, séchage contrôlé et traçabilité documentaire vers Jebel Ali (Dubaï) et Abou Dabi.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact" data-i18n="hero_cta">Demander une pré-qualification</a>
+          <a class="btn btn-ghost" href="#offre" data-i18n="hero_sec">Voir le catalogue</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg viewBox="0 0 640 380" role="img" aria-label="Chameaux et balles de paille dorée">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f7ecd4" />
+              <stop offset="100%" stop-color="#e3c68b" />
+            </linearGradient>
+            <linearGradient id="dune" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#d7a85c" />
+              <stop offset="100%" stop-color="#b8843b" />
+            </linearGradient>
+          </defs>
+          <rect width="640" height="380" fill="url(#sky)" />
+          <circle cx="520" cy="82" r="38" fill="#fff4d2" opacity=".85" />
+          <path d="M0 245 Q180 205 360 250 T640 235 L640 380 L0 380 Z" fill="url(#dune)" />
+          <!-- Balles de paille / fourrage -->
+          <g transform="translate(36,268)">
+            <rect x="0" y="16" width="118" height="74" rx="8" fill="#e6b84c" stroke="#9e6d16" stroke-width="3" />
+            <line x1="28" y1="16" x2="28" y2="90" stroke="#9e6d16" stroke-width="3" />
+            <line x1="90" y1="16" x2="90" y2="90" stroke="#9e6d16" stroke-width="3" />
+            <rect x="24" y="-36" width="118" height="62" rx="8" fill="#f0c862" stroke="#9e6d16" stroke-width="3" />
+            <line x1="52" y1="-36" x2="52" y2="26" stroke="#9e6d16" stroke-width="3" />
+            <line x1="114" y1="-36" x2="114" y2="26" stroke="#9e6d16" stroke-width="3" />
+          </g>
+          <!-- Chameau principal -->
+          <g transform="translate(215,112)" fill="#7c4a21">
+            <path d="M40 165 Q52 80 95 80 Q132 80 146 122 Q165 65 215 68 Q265 72 282 132 L322 126 Q344 126 355 144 L344 156 L316 154 L305 232 L286 232 L288 168 L232 168 L234 232 L215 232 L210 168 L112 168 L114 232 L95 232 L92 168 L62 168 L52 232 L34 232 Z" />
+            <circle cx="342" cy="142" r="5" fill="#23150b" />
+          </g>
+          <!-- Second chameau en arrière-plan -->
+          <g transform="translate(430,175) scale(.62)" fill="#9b6131" opacity=".9">
+            <path d="M40 165 Q52 80 95 80 Q132 80 146 122 Q165 65 215 68 Q265 72 282 132 L322 126 L344 156 L305 232 L286 232 L288 168 L112 168 L92 232 L34 232 Z" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="kpis">
+    <div class="kpi"><strong>Humidité &lt; 12 %</strong><span>Séchage contrôlé &amp; stabilité en conteneur</span></div>
+    <div class="kpi"><strong>Conteneurs 40 ft HC</strong><span>FOB Abidjan • CIF Jebel Ali / Abou Dabi</span></div>
+    <div class="kpi"><strong>Traçabilité complète</strong><span>Certificats phytosanitaires, origine &amp; lots</span></div>
+    <div class="kpi"><strong>Capacité coopérative</strong><span>Volumes B2B planifiés sur contrat</span></div>
+  </div>
+
+  <section id="offre">
+    <div class="sec-head">
+      <h2 data-i18n="offer_title">Catalogue &amp; Formats d'Exportation</h2>
+      <p data-i18n="offer_sub">Produits calibrés pour écuries, fermes camelines et centrales d'importation.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div class="card-media">
+          <svg viewBox="0 0 400 180">
+            <rect width="400" height="180" fill="#f3ead2" />
+            <rect x="55" y="42" width="290" height="96" rx="10" fill="#e5b84b" stroke="#8d5f12" stroke-width="4" />
+            <line x1="115" y1="42" x2="115" y2="138" stroke="#8d5f12" stroke-width="4" />
+            <line x1="285" y1="42" x2="285" y2="138" stroke="#8d5f12" stroke-width="4" />
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="tag">Haute densité</span>
+          <h3>Balles de paille &amp; fourrage compressées</h3>
+          <p>Pressage mécanique haute densité, ficelage renforcé, optimisation du chargement en conteneur 40 ft.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-media">
+          <svg viewBox="0 0 400 180">
+            <rect width="400" height="180" fill="#e7efe9" />
+            <circle cx="130" cy="95" r="46" fill="#2c6e49" />
+            <circle cx="205" cy="82" r="54" fill="#1b5e3a" />
+            <circle cx="278" cy="100" r="42" fill="#d97706" />
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="tag">Formulation</span>
+          <h3>Granulés &amp; blocs nutritionnels</h3>
+          <p>Apport équilibré en fibres longues, énergie et minéraux adaptés aux chameaux de course, de lait et d'élevage.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-media">
+          <svg viewBox="0 0 400 180">
+            <rect width="400" height="180" fill="#e2ecf2" />
+            <rect x="45" y="54" width="140" height="72" rx="6" fill="#1f4e78" />
+            <rect x="200" y="54" width="155" height="72" rx="6" fill="#d97706" />
+            <rect x="0" y="142" width="400" height="38" fill="#0f3822" />
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="tag">Contrats B2B</span>
+          <h3>Lots dédiés &amp; livraisons récurrentes</h3>
+          <p>Réservation de parcelles, rapports d'analyse par lot et calendrier d'expédition mensuel ou trimestriel.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="nutrition">
+    <div class="sec-head">
+      <h2>Nutrition &amp; Assurance Qualité</h2>
+      <p>Chaque expédition suit un protocole de récolte, séchage et contrôle documentaire.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><strong>Récolte calibrée</strong><p>Coupe au stade optimal pour préserver la fibre digestible et l'appétence.</p></div>
+      <div class="step"><div class="num">02</div><strong>Séchage &lt; 12 %</strong><p>Contrôle d'humidité avant pressage pour éviter l'échauffement en mer.</p></div>
+      <div class="step"><div class="num">03</div><strong>Analyse &amp; labo</strong><p>Vérification des paramètres nutritionnels et conformité sanitaire.</p></div>
+      <div class="step"><div class="num">04</div><strong>Dossier export</strong><p>Facture, liste de colisage, origine et certificats requis à l'arrivée.</p></div>
+    </div>
+  </section>
+
+  <section id="logistique">
+    <div class="sec-head">
+      <h2>Logistique du Corridor</h2>
+      <p>Coordination entre coopératives agricoles, transitaires portuaires et acheteurs du Golfe.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="card-body"><h3>Origine : Côte d'Ivoire</h3><p>Collecte coopérative, pesage certifié et empotage contrôlé vers le Port d'Abidjan.</p></div></div>
+      <div class="card"><div class="card-body"><h3>Transit maritime</h3><p>Incoterms FOB, CFR ou CIF selon votre cahier des charges et assurance cargo.</p></div></div>
+      <div class="card"><div class="card-body"><h3>Destination : Émirats</h3><p>Préparation documentaire pour Jebel Ali (Dubaï) et Abou Dabi.</p></div></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head"><h2>Questions fréquentes</h2></div>
+    <details>
+      <summary>Quel est le volume minimum de commande ?</summary>
+      <p>Les expéditions démarrent généralement à partir d'un conteneur 40 ft HC, selon la formulation et l'incoterm choisi.</p>
+    </details>
+    <details>
+      <summary>Peut-on demander un échantillon ou une fiche technique ?</summary>
+      <p>Oui, utilisez le formulaire de pré-qualification ci-dessous en précisant vos spécifications attendues.</p>
+    </details>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head">
+      <h2>Pré-qualification acheteur B2B</h2>
+      <p>Renseignez vos besoins pour recevoir une proposition commerciale et le calendrier d'allocation.</p>
+    </div>
+    <div class="contact-box">
+      <div>
+        <h3>Coordonnées &amp; Corridor</h3>
+        <p style="margin-top:8px;color:var(--muted);">Astra Agro Trade — Exportation fourrages &amp; nutrition cameline.</p>
+        <p style="margin-top:10px;"><strong>Ports cibles :</strong> Abidjan → Jebel Ali / Abou Dabi</p>
+        <p style="margin-top:6px;"><strong>Langues :</strong> Français, English, العربية</p>
+      </div>
+      <form id="prequal-form">
+        <input type="text" name="company" placeholder="Société / Organisation" required />
+        <input type="email" name="email" placeholder="E-mail professionnel" required />
+        <select name="incoterm">
+          <option value="FOB Abidjan">FOB Abidjan</option>
+          <option value="CIF Jebel Ali">CIF Jebel Ali (Dubaï)</option>
+          <option value="CIF Abu Dhabi">CIF Abou Dabi</option>
+        </select>
+        <input type="text" name="volume" placeholder="Volume mensuel (ex. 4 × 40 ft)" />
+        <textarea name="notes" placeholder="Spécifications (paille, granulés, humidité, calendrier...)"></textarea>
+        <div class="full">
+          <button class="btn" type="submit">Envoyer la demande</button>
+          <div class="status" id="form-status"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>Astra Agro Trade — Vitrine d'exportation agricole B2B.</footer>
+
+  <script>
+    const i18n = {
+      fr: {
+        nav_offer: "Offre", nav_nutrition: "Nutrition", nav_logistics: "Logistique", nav_contact: "Contact",
+        cta_prequal: "Pré-qualification", badge: "Corridor B2B • Côte d'Ivoire → Golfe",
+        hero_title: "Nutrition et fourrages d'exportation dédiés aux chameaux",
+        hero_sub: "Approvisionnement coopératif calibré, pressage haute densité, séchage contrôlé et traçabilité documentaire vers Jebel Ali (Dubaï) et Abou Dabi.",
+        hero_cta: "Demander une pré-qualification", hero_sec: "Voir le catalogue",
+        offer_title: "Catalogue & Formats d'Exportation", offer_sub: "Produits calibrés pour écuries, fermes camelines et centrales d'importation."
+      },
+      en: {
+        nav_offer: "Offer", nav_nutrition: "Nutrition", nav_logistics: "Logistics", nav_contact: "Contact",
+        cta_prequal: "Pre-qualification", badge: "B2B Corridor • Côte d'Ivoire → Gulf",
+        hero_title: "Export nutrition & forage solutions for camels",
+        hero_sub: "Cooperative sourcing, high-density baling, controlled drying, and export documentation for Jebel Ali (Dubai) and Abu Dhabi.",
+        hero_cta: "Request pre-qualification", hero_sec: "View catalog",
+        offer_title: "Catalog & Export Formats", offer_sub: "Calibrated for stables, camel farms, and import hubs."
+      },
+      ar: {
+        nav_offer: "العرض", nav_nutrition: "التغذية", nav_logistics: "اللوجستيات", nav_contact: "تواصل",
+        cta_prequal: "تأهيل مسبق", badge: "ممر تجاري • ساحل العاج ← الخليج",
+        hero_title: "تغذية وأعلاف تصدير مخصصة للإبل",
+        hero_sub: "توريد تعاوني بمعايير دقيقة وكبس عالي الكثافة وتجفيف مضبوط مع توثيق كامل إلى جبل علي وأبوظبي.",
+        hero_cta: "طلب تأهيل مسبق", hero_sec: "استعراض المنتجات",
+        offer_title: "المنتجات وصيغ التصدير", offer_sub: "معايير مناسبة للمزارع والمنشآت المتخصصة."
+      }
+    };
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.lang;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const k = el.dataset.i18n;
+          if (i18n[lang] && i18n[lang][k]) el.textContent = i18n[lang][k];
+        });
+      });
+    });
+    document.getElementById("prequal-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("form-status").textContent = "Demande prête / enregistrée dans le navigateur (branchez Formspree ou un e-mail pour la réception serveur).";
+    });
+  </script>
+</body>
+</html>
