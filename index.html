@@ -3,96 +3,175 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Astra Agro Trade | Nutrition Cameline & Supervision Export</title>
+  <title>Astra Agro Trade Pro | Nutrition Cameline, Filières Sèches &amp; Autofilière</title>
   <style>
     :root {
-      --bg: #f4efe6; --surface: #ffffff; --ink: #111b22; --muted: #4b5b67;
-      --gold: #b45309; --gold-soft: #fef3c7; --teal: #0f5c57;
-      --ci-orange: #f77f00; --ci-green: #009e60; --border: #dcd4c4; --radius: 14px;
+      --bg: #0f161d;
+      --surface: #17212b;
+      --surface-2: #1f2c38;
+      --ink: #f4efe6;
+      --muted: #b6afa0;
+      --gold: #e0b24a;
+      --gold-soft: rgba(224, 178, 74, 0.16);
+      --teal: #1b7a75;
+      --orange: #e87a1e;
+      --ok: #2ea06b;
+      --warn: #d9822b;
+      --border: rgba(224, 178, 74, 0.34);
+      --radius: 14px;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; padding-bottom: 88px; }
-    header { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid var(--border); }
-    .nav-wrap { max-width: 1240px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 22, 29, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
     .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-    .wordmark { display: flex; flex-direction: column; line-height: 1.02; }
-    .wordmark-top { display: flex; align-items: baseline; }
-    .dropcap-a { font-family: Georgia, serif; font-size: 2rem; font-weight: 700; font-style: italic; color: var(--gold); line-height: 0.85; }
+    .wordmark { display: flex; flex-direction: column; line-height: 1.05; }
+    .wordmark-top { display: flex; align-items: baseline; gap: 4px; }
+    .dropcap-a { font-family: Georgia, serif; font-size: 2rem; font-style: italic; color: var(--gold); line-height: .85; }
     .astra-rest { font-family: Georgia, serif; font-size: 1rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
-    .agro-line { font-size: .8rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--teal); padding-left: 14px; }
-    .trade-line { font-size: .72rem; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); padding-left: 30px; }
-
+    .pro-pill { font-size: .68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--orange); color: #fff; letter-spacing: .08em; }
+    .agro-line { font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: #52c7c1; padding-left: 14px; }
+    .trade-line { font-size: .72rem; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); padding-left: 30px; }
+    [dir="rtl"] .agro-line, [dir="rtl"] .trade-line { padding-left: 0; padding-right: 14px; }
     nav { display: flex; flex-wrap: wrap; gap: 6px; }
-    nav button { border: 1px solid var(--border); background: #fff; padding: 7px 12px; border-radius: 999px; font-weight: 700; font-size: .84rem; cursor: pointer; color: var(--ink); }
-    nav button.active, nav button:hover { background: var(--gold-soft); border-color: var(--gold); color: #78350f; }
-
-    .lang-bar { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 999px; border: 1px solid var(--border); }
-    .lang-bar button { border: 0; background: transparent; padding: 5px 9px; border-radius: 999px; font-weight: 700; font-size: .76rem; cursor: pointer; }
-    .lang-bar button.active { background: var(--ink); color: #fff; }
-
-    main { max-width: 1240px; margin: 0 auto; padding: 24px 20px 40px; }
+    nav button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    nav button.active, nav button:hover { background: var(--gold-soft); border-color: var(--gold); color: #ffe7a3; }
+    .lang-bar { display: flex; gap: 4px; background: var(--surface); padding: 4px; border-radius: 999px; border: 1px solid var(--border); }
+    .lang-bar button { border: 0; background: transparent; color: var(--muted); padding: 5px 9px; border-radius: 999px; font-size: .76rem; font-weight: 700; cursor: pointer; }
+    .lang-bar button.active { background: var(--gold); color: #0f161d; }
+    main { max-width: 1320px; margin: 0 auto; padding: 26px 20px 64px; }
     section.page { display: none; }
     section.page.active { display: block; }
-
+    .hero {
+      background: linear-gradient(135deg, #131c24 0%, #192d38 58%, #3c240d 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding: 22px; } }
     .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; font-size: .8rem; font-weight: 600; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.24); }
-    .badge svg { width: 22px; height: 15px; border-radius: 2px; flex-shrink: 0; border: 1px solid rgba(255,255,255,.45); }
-
-    .hero { background: linear-gradient(135deg, #111b22 0%, #1f333d 60%, #6b340c 100%); color: #fff; border-radius: 20px; padding: 32px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; }
-    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
-    .hero h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 3vw, 2.25rem); }
-    .hero p { color: #e5e7eb; margin: 0 0 18px; }
-
-    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 15px; border-radius: 10px; border: 1px solid var(--border); background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; }
-    .btn.primary { background: var(--ci-orange); border-color: var(--ci-orange); color: #fff; }
-    .btn.teal { background: var(--teal); border-color: var(--teal); color: #fff; }
-
-    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .kpi { background: rgba(0,0,0,.28); padding: 14px; border-radius: 12px; }
-    .kpi strong { display: block; font-size: 1.2rem; color: #fbbf24; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-top: 16px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-    .tag { display: inline-block; font-size: .74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #ecfdf5; color: #065f46; }
-    .title-link { background: none; border: 0; padding: 0; text-align: left; font-size: 1.08rem; font-weight: 800; color: var(--ink); cursor: pointer; text-decoration: underline; text-decoration-color: var(--gold); }
-
-    .calc-box { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; align-items: end; }
-    .calc-box label { display: block; font-size: .82rem; font-weight: 700; color: var(--muted); }
-    .calc-box input, .calc-box select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; margin-top: 4px; }
-    .calc-result { background: #fffbeb; border: 1px solid #f59e0b; border-radius: 10px; padding: 12px; font-size: .9rem; }
-
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.68); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
-    .modal-backdrop.open { display: flex; }
-    .modal-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; max-width: 780px; width: 100%; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.42); }
-    .modal-head, .modal-foot { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #faf8f4; }
-    .modal-head { border-bottom: 1px solid var(--border); }
-    .modal-foot { border-top: 1px solid var(--border); justify-content: flex-end; flex-wrap: wrap; }
-    .modal-body { padding: 20px; max-height: 72vh; overflow: auto; }
-    .doc-sheet { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: #fcfbf8; }
-    .doc-sheet ul { margin: 8px 0 0; padding-left: 20px; }
-    .doc-meta { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: .84rem; color: var(--muted); }
-
-    .sticky-annex { position: fixed; left: 14px; right: 14px; bottom: 12px; z-index: 900; background: #111b22; color: #fff; border: 1px solid rgba(251,191,36,.45); border-radius: 14px; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; box-shadow: 0 12px 30px rgba(0,0,0,.28); font-size: .86rem; }
-    .sticky-annex .btn { padding: 7px 12px; font-size: .82rem; }
-
-    .upload-panel { border: 2px dashed var(--gold); background: #fffbeb; border-radius: var(--radius); padding: 20px; margin-top: 14px; }
-    .url-row { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 10px; margin-top: 12px; }
-    @media (max-width: 760px) { .url-row { grid-template-columns: 1fr; } }
-    .url-row input { padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
-
-    .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
-    .media-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-    .media-card img, .media-card video, .media-card iframe { width: 100%; height: 200px; object-fit: cover; display: block; background: #111; border: 0; }
-    .media-meta { padding: 12px; font-size: .88rem; }
-
-    footer { border-top: 1px solid var(--border); background: #fff; padding: 18px 20px; font-size: .88rem; color: var(--muted); }
-    .foot-wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
-
+    .badge { padding: 5px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; background: var(--gold-soft); border: 1px solid var(--border); color: #ffe7a3; }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.15; color: #fff4c8; }
+    .hero p { margin: 0 0 18px; color: var(--muted); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: .86rem;
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--orange); border-color: var(--orange); color: #fff; }
+    .btn.teal { background: var(--teal); border-color: #2aa69f; color: #fff; }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+    .kpi { background: rgba(15, 22, 29, 0.72); border: 1px solid var(--border); padding: 14px; border-radius: 12px; }
+    .kpi strong { display: block; font-size: 1.2rem; color: var(--gold); }
+    .kpi span { font-size: .82rem; color: var(--muted); }
+    h2.sec { margin: 28px 0 6px; font-size: 1.4rem; color: #ffe7a3; }
+    .lead { margin: 0 0 16px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .tag { display: inline-block; font-size: .74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(27, 122, 117, 0.25); border: 1px solid rgba(82, 199, 193, 0.35); color: #9ef2ed; margin-bottom: 8px; }
+    .title-link { background: none; border: 0; padding: 0; text-align: start; font-size: 1.08rem; font-weight: 800; color: #ffe7a3; cursor: pointer; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+    .card p { margin: 6px 0 0; color: var(--muted); font-size: .92rem; }
+    .steps-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+    .step-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: .88rem; }
+    .step-item strong { display: block; color: var(--gold); margin-bottom: 4px; }
+    .matrix { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .9rem; }
+    .matrix th, .matrix td { border: 1px solid var(--border); padding: 10px 12px; text-align: start; vertical-align: top; }
+    .matrix th { background: var(--surface-2); color: #ffe7a3; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
+    .form-grid label { display: block; font-size: .82rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .form-grid input, .form-grid select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: .92rem;
+    }
+    .status-pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: .82rem; font-weight: 800; }
+    .status-ok { background: rgba(46, 160, 107, 0.22); color: #8af0bd; border: 1px solid rgba(46, 160, 107, 0.5); }
+    .status-warn { background: rgba(217, 130, 43, 0.22); color: #ffd199; border: 1px solid rgba(217, 130, 43, 0.55); }
+    .quote-box { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); font-size: .92rem; }
+    .checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+    .check-item { display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: .88rem; }
+    .upload-zone { border: 2px dashed var(--gold); background: var(--gold-soft); border-radius: var(--radius); padding: 22px; text-align: center; margin-bottom: 18px; }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .media-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .media-card img, .media-card video { width: 100%; height: 190px; object-fit: cover; display: block; background: #090d11; }
+    .media-meta { padding: 12px; font-size: .88rem; display: flex; flex-direction: column; gap: 8px; }
+    .media-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .media-note { width: 100%; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-size: .84rem; }
+    .contact-edit { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .contact-edit label { display: block; font-size: .82rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .contact-edit input { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: .92rem; background: var(--bg); color: var(--ink); }
+    .note-box { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: rgba(224, 178, 74, 0.09); border: 1px solid var(--border); font-size: .85rem; color: var(--muted); }
+    dialog { max-width: 860px; width: calc(100% - 28px); border: 1px solid var(--gold); border-radius: 18px; padding: 0; background: var(--surface); color: var(--ink); }
+    dialog::backdrop { background: rgba(5, 9, 13, 0.78); }
+    .modal-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--bg); }
+    .modal-body { padding: 22px; max-height: 75vh; overflow: auto; }
+    .modal-kicker { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--gold); margin-bottom: 6px; }
+    .modal-summary { font-size: 1.06rem; font-weight: 700; margin: 0 0 10px; }
+    .modal-detail { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); font-size: .93rem; color: var(--ink); }
+    .modal-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 16px; }
+    .modal-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .modal-box h4 { margin: 0 0 6px; font-size: .9rem; color: #52c7c1; }
+    .modal-box ul { margin: 0; padding-inline-start: 18px; font-size: .89rem; }
+    .modal-foot { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; background: var(--bg); }
+    footer { border-top: 1px solid var(--border); background: var(--bg); padding: 22px 20px; font-size: .88rem; color: var(--muted); }
+    .foot-wrap { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
     @media print {
-      header, .sticky-annex, footer, main { display: none !important; }
-      .modal-backdrop.open { position: static; background: none; padding: 0; }
-      .modal-head .btn, .modal-foot { display: none !important; }
-      .modal-box { box-shadow: none; border: none; max-width: 100%; }
+      header, footer, main, .modal-head .btn, .modal-foot { display: none !important; }
+      dialog[open] { position: static; width: 100%; max-width: 100%; border: none; }
     }
   </style>
 </head>
@@ -100,36 +179,39 @@
   <header>
     <div class="nav-wrap">
       <div class="brand" data-page="home">
-        <svg width="48" height="48" viewBox="0 0 64 64" aria-label="Emblème Côte d'Ivoire tête de chameau">
-          <defs><clipPath id="clip"><circle cx="32" cy="32" r="30" /></clipPath></defs>
-          <g clip-path="url(#clip)">
+        <svg width="50" height="50" viewBox="0 0 64 64" aria-label="Astra Agro Trade Pro">
+          <defs><clipPath id="emblemClip"><circle cx="32" cy="32" r="30" /></clipPath></defs>
+          <g clip-path="url(#emblemClip)">
             <rect x="0" y="0" width="21.3" height="64" fill="#f77f00" />
-            <rect x="21.3" y="0" width="21.4" height="64" fill="#fff" />
+            <rect x="21.3" y="0" width="21.4" height="64" fill="#ffffff" />
             <rect x="42.7" y="0" width="21.3" height="64" fill="#009e60" />
-            <circle cx="32" cy="32" r="21" fill="rgba(17,27,34,.85)" />
-            <path d="M24 44c1-8 3-15 6-20 1-2 1-5 3-6 2-1 4 0 5 2 2 2 5 4 8 6 2 1 3 3 1 5-1 1-3 1-5 1-2 3-3 7-3 12H24z" fill="#fbbf24" />
-            <circle cx="36" cy="27" r="1.4" fill="#111" />
+            <circle cx="32" cy="32" r="21" fill="rgba(15,22,29,0.88)" />
+            <path d="M24 44c1-8 3-15 6-20 1-2 1-5 3-6 2-1 4 0 5 2 2 2 5 4 8 6 2 1 3 3 1 5-1 1-3 1-5 1-2 3-3 7-3 12H24z" fill="#e0b24a" />
+            <circle cx="36" cy="27" r="1.4" fill="#0f161d" />
           </g>
-          <circle cx="32" cy="32" r="30" fill="none" stroke="#b45309" stroke-width="2.5" />
+          <circle cx="32" cy="32" r="30" fill="none" stroke="#e0b24a" stroke-width="2.5" />
         </svg>
         <div class="wordmark">
-          <div class="wordmark-top"><span class="dropcap-a">A</span><span class="astra-rest">stra</span></div>
-          <span class="agro-line">Agro</span>
-          <span class="trade-line">Trade</span>
+          <div class="wordmark-top">
+            <span class="dropcap-a">A</span><span class="astra-rest">stra</span>
+            <span class="pro-pill">PRO</span>
+          </div>
+          <span class="agro-line">Agro</span><span class="trade-line">Trade</span>
         </div>
       </div>
 
       <nav id="nav">
         <button type="button" data-page="home" class="active" data-i18n="navHome">Accueil</button>
-        <button type="button" data-page="media" data-i18n="navMedia">Galerie Paille & Vidéos</button>
-        <button type="button" data-page="scope" data-i18n="navScope">Périmètre & Mentions</button>
-        <button type="button" data-page="chain" data-i18n="navChain">Chaîne & 12 %</button>
-        <button type="button" data-page="health" data-i18n="navHealth">Santé & Nutrition</button>
-        <button type="button" data-page="contracts" data-i18n="navContracts">Dossiers & Mentions</button>
+        <button type="button" data-page="media" data-i18n="navMedia">Galerie paille &amp; vidéos</button>
+        <button type="button" data-page="scope" data-i18n="navScope">Périmètre &amp; Mentions</button>
+        <button type="button" data-page="autofiliere" data-i18n="navAuto">Autofilière</button>
+        <button type="button" data-page="chain" data-i18n="navChain">Chaîne ≤ 12 %</button>
+        <button type="button" data-page="health" data-i18n="navHealth">Santé &amp; Nutrition</button>
+        <button type="button" data-page="contracts" data-i18n="navContracts">Dossiers &amp; Devis</button>
         <button type="button" data-page="gcc" data-i18n="navGcc">Gouvernance Golfe</button>
       </nav>
 
-      <div class="lang-bar">
+      <div class="lang-bar" aria-label="Langue">
         <button type="button" data-lang="fr" class="active">FR</button>
         <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="ar">AR</button>
@@ -143,307 +225,716 @@
       <div class="hero">
         <div>
           <div class="badges">
-            <span class="badge">
-              <svg viewBox="0 0 30 20" aria-label="Drapeau Côte d'Ivoire">
-                <rect width="10" height="20" x="0" fill="#f77f00" />
-                <rect width="10" height="20" x="10" fill="#fff" />
-                <rect width="10" height="20" x="20" fill="#009e60" />
-              </svg>
-              Abidjan · CI
-            </span>
-            <span class="badge">
-              <svg viewBox="0 0 30 20" aria-label="Drapeau Arabie saoudite">
-                <rect width="30" height="20" fill="#165b33" />
-                <line x1="6" y1="10" x2="24" y2="10" stroke="#fff" stroke-width="2" />
-                <line x1="18" y1="13" x2="24" y2="15" stroke="#fff" stroke-width="1.6" />
-              </svg>
-              Arabie saoudite
-            </span>
-            <span class="badge">
-              <svg viewBox="0 0 30 20" aria-label="Drapeau Émirats arabes unis">
-                <rect width="30" height="6.67" y="0" fill="#00732f" />
-                <rect width="30" height="6.67" y="6.67" fill="#fff" />
-                <rect width="30" height="6.66" y="13.33" fill="#000" />
-                <rect width="8" height="20" x="0" fill="#ff0000" />
-              </svg>
-              Émirats arabes unis
-            </span>
+            <span class="badge">BP Abidjan · CI</span>
+            <span class="badge">KSA · UAE · GCC</span>
+            <span class="badge">Double filière : Camelin + Sèches &amp; fourrages</span>
           </div>
-          <h1 id="heroTitle">Nutrition cameline structurée, traçabilité vérifiable et discipline d’export.</h1>
-          <p id="heroLead">Coordination basée à Abidjan vers l’Arabie saoudite et les Émirats arabes unis. Chaque fiche ouvre une fenêtre complète avec mentions, téléchargement (.txt) et impression PDF.</p>
+          <h1 data-i18n="heroTitle">Astra Agro Trade Pro</h1>
+          <p data-i18n="heroDesc">Vitrine opérationnelle unifiée pour les marchés du Golfe : deux filières complémentaires, autofilière sans rupture de preuve, chaîne ≤ 12 %, fiches cliniques complètes, dossiers d’export, devis proforma et gouvernance GCC.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
-            <button type="button" class="btn primary" data-topic="dossierExport" data-i18n="btnBrief">Ouvrir le dossier complet</button>
-            <button type="button" class="btn teal" data-page="media" data-i18n="btnMedia">Galerie paille & vidéos</button>
-            <button type="button" class="btn" data-topic="passportLot">Passeport de lot</button>
+            <button type="button" class="btn primary" data-topic="filiereCameline" data-i18n="btnF1">Filière 1 : Nutrition cameline</button>
+            <button type="button" class="btn teal" data-topic="filiereSechesFourrages" data-i18n="btnF2">Filière 2 : Sèches &amp; fourrages</button>
+            <button type="button" class="btn" data-page="autofiliere" data-i18n="btnAuto">Espace Autofilière</button>
           </div>
         </div>
         <div class="kpi-grid">
-          <div class="kpi"><strong>≤ 12 %</strong><span>Humidité cible / lot</span></div>
-          <div class="kpi"><strong>100 %</strong><span>Filière cameline</span></div>
-          <div class="kpi"><strong>COA + Scellé</strong><span>Preuve avant départ</span></div>
-          <div class="kpi"><strong>FR/EN/AR/EL</strong><span>4 langues</span></div>
+          <div class="kpi"><strong>≤ 12 %</strong><span>Humidité cible</span></div>
+          <div class="kpi"><strong>2 filières</strong><span>Camelin + Fourrages</span></div>
+          <div class="kpi"><strong>COA + Scellé</strong><span>Preuve de lot</span></div>
+          <div class="kpi"><strong>4 langues</strong><span>FR · EN · AR · EL</span></div>
         </div>
       </div>
 
-      <div class="grid">
-        <div class="card">
-          <div><span class="tag">01 · Périmètre</span><br><button type="button" class="title-link" data-topic="nutritionCameline">Nécessités nutritionnelles du chameau & sourcing clair</button><p>Fibres structurantes, références luzerne selon disponibilité, minéraux et séparation stricte des rôles.</p></div>
-          <button type="button" class="btn" data-topic="nutritionCameline">Ouvrir la fiche</button>
-        </div>
-        <div class="card">
-          <div><span class="tag">02 · Qualité</span><br><button type="button" class="title-link" data-topic="chaineQualite">Achat, séchage, contrôle 12 %, sanitaire & transport</button><p>Échantillonnage multi-balles, lutte contre l’échauffement, scellés numérotés et dossier de conformité.</p></div>
-          <button type="button" class="btn" data-topic="chaineQualite">Ouvrir la fiche</button>
-        </div>
-        <div class="card">
-          <div><span class="tag">03 · Clinique</span><br><button type="button" class="title-link" data-topic="santeCamelinCaprin">Symptômes & prévention : Chameau (et repère Caprin)</button><p>Transitions alimentaires, déshydratation, parasitisme et protocoles d’isolement vétérinaire.</p></div>
-          <button type="button" class="btn" data-topic="santeCamelinCaprin">Ouvrir la fiche</button>
-        </div>
+      <div class="card" style="margin-top:20px;">
+        <h2 class="sec" style="margin:0 0 8px;" data-i18n="compTitle">Comparatif direct des deux filières</h2>
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Critère</th>
+              <th>Filière 1 — Nutrition cameline</th>
+              <th>Filière 2 — Sèches, sons, tourteaux &amp; fourrages</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Format &amp; usage</strong></td>
+              <td>Fibres longues structurantes, rations de soutien, suivi par lot et protocole d’acclimatation.</td>
+              <td>Sons/issues tamisés, tourteaux calibrés, balles de fibres sèches, lots séparés par code.</td>
+            </tr>
+            <tr>
+              <td><strong>Contrôle clé</strong></td>
+              <td>Humidité ≤ 12 %, faible poussière, conformité étiquetage import et certificat d’origine/santé.</td>
+              <td>Granulométrie, poids net/brut, sondage multi-points (≥ 24 pts), packing list et scellé numéroté.</td>
+            </tr>
+            <tr>
+              <td><strong>Incoterms &amp; ports</strong></td>
+              <td>CIF / CFR selon cahier et port de destination (Dammam, Jeddah, Jebel Ali).</td>
+              <td>FOB / CIF selon lot, fret conteneur, calendrier et exigences de l’acheteur.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <div class="calc-box" aria-label="Simulateur indicatif de lot">
-        <div>
-          <label for="baleWeight">Poids moyen / balle (kg)</label>
-          <input id="baleWeight" type="number" value="22" min="5" max="1000" />
+      <div class="card" style="margin-top:20px;">
+        <h2 class="sec" style="margin:0 0 6px;">Simulateur express de lot &amp; conformité Golfe (Pro)</h2>
+        <p class="lead">Vérifiez la moyenne d’humidité sur 3 sondages, le poids net estimé et le statut de libération du conteneur.</p>
+        <div class="form-grid">
+          <div><label for="simLot">Référence lot</label><input id="simLot" value="AAT-2026-014" /></div>
+          <div>
+            <label for="simFiliere">Filière</label>
+            <select id="simFiliere">
+              <option value="Filière 1 — Nutrition cameline">Filière 1 — Nutrition cameline</option>
+              <option value="Filière 2 — Sèches, sons, tourteaux & fourrages">Filière 2 — Sèches &amp; fourrages</option>
+            </select>
+          </div>
+          <div><label for="simBalles">Nombre de balles / sacs</label><input id="simBalles" type="number" min="1" value="400" /></div>
+          <div><label for="simPoids">Poids unitaire moyen (kg)</label><input id="simPoids" type="number" min="1" step="0.5" value="25" /></div>
+          <div><label for="simH1">Sondage 1 (%)</label><input id="simH1" type="number" step="0.1" value="10.8" /></div>
+          <div><label for="simH2">Sondage 2 (%)</label><input id="simH2" type="number" step="0.1" value="11.4" /></div>
+          <div><label for="simH3">Sondage 3 (%)</label><input id="simH3" type="number" step="0.1" value="11.1" /></div>
         </div>
-        <div>
-          <label for="containerType">Format conteneur</label>
-          <select id="containerType">
-            <option value="18">20' Sec (estimation ~18 t)</option>
-            <option value="24" selected>40' HC (estimation ~24 t)</option>
-          </select>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px;">
+          <div id="simOutput" style="font-size:.95rem;"></div>
+          <button type="button" class="btn" id="simJsonBtn">Copier résumé dossier (JSON)</button>
         </div>
-        <div class="calc-result" id="calcOut">Estimation : ~1 091 balles · Contrôle sonde ≥ 24 points (≤ 12 %).</div>
       </div>
     </section>
 
     <section id="page-media" class="page">
-      <h2>Galerie Paille, Balles & Vidéos de Terrain (visuels remplaçables)</h2>
-      <div class="upload-panel">
-        <strong>Ajouter vos photos ou vidéos (aperçu local ou lien public)</strong>
-        <div style="margin-top:10px;"><input id="mediaInput" type="file" accept="image/,video/" multiple /></div>
-        <div class="url-row">
-          <input id="mediaTitle" type="text" placeholder="Titre (ex. Lot 04 — Balle sèche 11,6%)" />
-          <input id="mediaUrl" type="url" placeholder="URL image (.jpg/.png), vidéo (.mp4) ou YouTube" />
-          <button type="button" class="btn primary" id="addMediaUrlBtn">Ajouter au mur</button>
-        </div>
+      <h2 class="sec">Galerie paille &amp; vidéos</h2>
+      <p class="lead">Espace à remplir par vous : ajoutez vos photos/vidéos de balles, paille, fourrages, sondages et scellés, puis notez le code de lot ou le numéro de scellé sous chaque carte.</p>
+      <div class="upload-zone">
+        <input id="mediaInput" type="file" accept="image/,video/" multiple />
       </div>
-      <div id="mediaGrid" class="media-grid">
-        <div class="media-card">
-          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400'><rect width='100%25' height='100%25' fill='%23253629'/><rect x='40' y='55' width='560' height='235' rx='14' fill='%23d9a441'/><text x='320' y='162' fill='%23111b22' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle'>BALLES SECHES · FIBRE LONGUE</text><text x='320' y='215' fill='%23111b22' font-size='24' font-family='sans-serif' text-anchor='middle'>Remplacable par photo lot ≤ 12%</text></svg>" alt="Aperçu balles" />
-          <div class="media-meta"><strong>Lot démo #01 — Fibre structurante</strong><br>Visuel de remplacement à substituer par vos photos terrain.</div>
+      <div id="mediaGrid" class="media-grid"></div>
+    </section>
+
+    <section id="page-scope" class="page">
+      <h2 class="sec">Périmètre &amp; Mentions</h2>
+      <p class="lead">Cliquez sur chaque carte pour lire l’explication complète : frontière des deux filières, mentions légales et transparence d’origine.</p>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="tag">Filière 1 · Camelin</span>
+            <button type="button" class="title-link" data-topic="filiereCameline">Nutrition cameline &amp; sous-secteurs</button>
+            <p>Fibres longues pour la rumination, compléments sur cahier, eau propre et traçabilité.</p>
+          </div>
+          <button type="button" class="btn primary" data-topic="filiereCameline">Lire l’explication complète</button>
         </div>
-        <div class="media-card">
-          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400'><rect width='100%25' height='100%25' fill='%231b2b34'/><circle cx='320' cy='165' r='64' fill='%23f77f00'/><polygon points='304,132 304,198 362,165' fill='%23ffffff'/><text x='320' y='282' fill='%23fbbf24' font-size='26' font-family='sans-serif' font-weight='700' text-anchor='middle'>VIDEO TERRAIN · SONDAGE & SCELLES</text></svg>" alt="Aperçu vidéo" />
-          <div class="media-meta"><strong>Vidéo lot #02 — Empotage</strong><br>Remplaçable par votre fichier .mp4 ou lien YouTube.</div>
+        <div class="card">
+          <div>
+            <span class="tag">Filière 2 · Sèches &amp; fourrages</span>
+            <button type="button" class="title-link" data-topic="filiereSechesFourrages">Matières sèches, sons, tourteaux &amp; fourrages</button>
+            <p>Calibrage granulométrique, coproduits secs et balles séparées par code de lot.</p>
+          </div>
+          <button type="button" class="btn teal" data-topic="filiereSechesFourrages">Lire l’explication complète</button>
+        </div>
+        <div class="card">
+          <div>
+            <span class="tag">Mentions</span>
+            <button type="button" class="title-link" data-topic="sourcingClair">Origine, sourcing &amp; transparence</button>
+            <p>Distinction nette entre coordination à BP Abidjan, origine agronomique et conformité douanière.</p>
+          </div>
+          <button type="button" class="btn" data-topic="sourcingClair">Lire l’explication complète</button>
         </div>
       </div>
     </section>
 
-    <section id="page-scope" class="page">
-      <h2>Périmètre exact, histoire & terres d’ancrage</h2>
+    <section id="page-autofiliere" class="page">
+      <h2 class="sec">Autofilière</h2>
+      <p class="lead">Pourquoi ça rassure un acheteur du Golfe : un seul fil conducteur relie le lot initial, le séchage ≤ 12 %, les photos d’empotage et le scellé.</p>
+      <div class="card" style="margin-bottom:18px;">
+        <strong>Chaîne continue en 5 étapes (sans rupture de preuve)</strong>
+        <div class="steps-bar">
+          <div class="step-item"><strong>1. Qualification</strong>Code lot, origine déclarée, cahier des charges.</div>
+          <div class="step-item"><strong>2. Stabilisation</strong>Séchage/tri, contrôle poussière &amp; granulométrie.</div>
+          <div class="step-item"><strong>3. Sondage ≤ 12 %</strong>Relevés multi-points datés + COA rattaché.</div>
+          <div class="step-item"><strong>4. Empotage filmé</strong>Photos balles/sacs, poids net/brut alignés.</div>
+          <div class="step-item"><strong>5. Scellage &amp; BL</strong>Numéro de scellé gravé, passeport archivé.</div>
+        </div>
+      </div>
       <div class="grid">
-        <div class="card"><div><span class="tag">Produit</span><br><button type="button" class="title-link" data-topic="nutritionCameline">Ce dont le chameau a réellement besoin</button><p>Fibre longue, appoint protéique type luzerne (selon contrat), minéraux et eau propre.</p></div><button type="button" class="btn" data-topic="nutritionCameline">Ouvrir la fiche</button></div>
-        <div class="card"><div><span class="tag">Origine</span><br><button type="button" class="title-link" data-topic="sourcingRegional">Côte d’Ivoire, voisinage & partenaires fourragers</button><p>Coordination à Abidjan, sourcing régional éligible et partenaires spécialisés.</p></div><button type="button" class="btn" data-topic="sourcingRegional">Ouvrir la fiche</button></div>
-        <div class="card"><div><span class="tag">Mémoire</span><br><button type="button" class="title-link" data-topic="afriqueSols">Histoire africaine, sols & émergence portuaire</button><p>Continuité des échanges, séchage post-récolte et rigueur documentaire.</p></div><button type="button" class="btn" data-topic="afriqueSols">Ouvrir la fiche</button></div>
+        <div class="card">
+          <div>
+            <span class="tag">Pilotage central</span>
+            <button type="button" class="title-link" data-topic="autofiliereCadre">Cadre &amp; étapes de l’autofilière</button>
+            <p>Chaînage des opérations sans rupture de preuve entre lot initial, empotage et scellé.</p>
+          </div>
+          <button type="button" class="btn primary" data-topic="autofiliereCadre">Lire l’explication complète</button>
+        </div>
+        <div class="card">
+          <div>
+            <span class="tag">Espace Filière 1</span>
+            <button type="button" class="title-link" data-topic="filiereCameline">Autofilière — Nutrition cameline</button>
+            <p>Spécifications de fibres longues, contrôle visuel et conformité d’entrée élevage.</p>
+          </div>
+          <button type="button" class="btn" data-topic="filiereCameline">Lire l’explication complète</button>
+        </div>
+        <div class="card">
+          <div>
+            <span class="tag">Espace Filière 2</span>
+            <button type="button" class="title-link" data-topic="filiereSechesFourrages">Autofilière — Sèches &amp; fourrages</button>
+            <p>Lots calibrés (sons, tourteaux, balles sèches), homogénéisation et cohérence des poids.</p>
+          </div>
+          <button type="button" class="btn teal" data-topic="filiereSechesFourrages">Lire l’explication complète</button>
+        </div>
       </div>
     </section>
 
     <section id="page-chain" class="page">
-      <h2>Chaîne de contrôle & traçabilité (≤ 12 %)</h2>
+      <h2 class="sec">Chaîne ≤ 12 %</h2>
+      <p class="lead">Le seuil critique du transport maritime : au-dessus de 12 %, la chaleur du conteneur déclenche condensation, fermentation, moisissures et refus au port.</p>
       <div class="grid">
-        <div class="card"><div><span class="tag">Avant chargement</span><br><button type="button" class="title-link" data-topic="chaineQualite">Sonde ≤ 12 %, COA & scellés</button><p>Contrôle horodaté sur échantillons, absence de moisissures, photos d’empotage.</p></div><button type="button" class="btn" data-topic="chaineQualite">Ouvrir la fiche</button></div>
-        <div class="card"><div><span class="tag">Passeport</span><br><button type="button" class="title-link" data-topic="passportLot">Passeport de lot & journal d’audit</button><p>Format de suivi remis à l’acheteur avant départ du port.</p></div><button type="button" class="btn" data-topic="passportLot">Ouvrir la fiche</button></div>
+        <div class="card">
+          <div>
+            <span class="tag">Qualité</span>
+            <button type="button" class="title-link" data-topic="controleHumidite">Sondage multi-points ≤ 12 % &amp; COA</button>
+            <p>Pourquoi la règle des ≤ 12 % protège la marge, comment cartographier les sondages et lire un COA.</p>
+          </div>
+          <button type="button" class="btn primary" data-topic="controleHumidite">Lire l’explication complète</button>
+        </div>
+        <div class="card">
+          <div>
+            <span class="tag">Passeport lot</span>
+            <button type="button" class="title-link" data-topic="passeportLot">Passeport de lot &amp; scellés</button>
+            <p>Le lien opposable entre échantillon témoin, photos d’empotage, poids net/brut et scellé conteneur.</p>
+          </div>
+          <button type="button" class="btn" data-topic="passeportLot">Lire l’explication complète</button>
+        </div>
       </div>
     </section>
 
     <section id="page-health" class="page">
-      <h2>Santé & nutrition : Chameau & Caprin</h2>
+      <h2 class="sec">Santé &amp; Nutrition</h2>
+      <p class="lead">Explications cliniques complètes : surcharge/acidose, cétose/acidocétose, météorisme, déshydratation, insolation, parasitisme et risque d’avortement.</p>
       <div class="grid">
-        <div class="card"><div><span class="tag">Chameau</span><br><button type="button" class="title-link" data-topic="santeCamelinCaprin">Symptômes & alertes (Chameau & Caprin)</button><p>Acidose/surcharge, météorisme, déshydratation, isolement et avis vétérinaire.</p></div><button type="button" class="btn" data-topic="santeCamelinCaprin">Ouvrir la fiche</button></div>
+        <div class="card">
+          <div>
+            <span class="tag">Camelin · Clinique</span>
+            <button type="button" class="title-link" data-topic="santeCameline">Symptômes, alertes &amp; prévention cameline</button>
+            <p>Signes d’alerte, causes nutritionnelles/thermiques, isolement immédiat et validation vétérinaire.</p>
+          </div>
+          <button type="button" class="btn primary" data-topic="santeCameline">Lire l’explication complète</button>
+        </div>
+        <div class="card">
+          <div>
+            <span class="tag">Fourrages &amp; rations</span>
+            <button type="button" class="title-link" data-topic="rationsFourrages">Rations sèches &amp; conduites d’élevage</button>
+            <p>Transitions progressives, équilibre fibres/concentrés, propreté des auges et suivi des refus.</p>
+          </div>
+          <button type="button" class="btn" data-topic="rationsFourrages">Lire l’explication complète</button>
+        </div>
       </div>
     </section>
 
     <section id="page-contracts" class="page">
-      <h2>Dossiers, clauses & mentions imprimables</h2>
+      <h2 class="sec">Dossiers &amp; Devis</h2>
+      <p class="lead">Les pièces clés d’un dossier export crédible, les clauses de litige et un générateur de devis/proforma imprimable.</p>
       <div class="grid">
-        <div class="card"><div><span class="tag">Dossier</span><br><button type="button" class="title-link" data-topic="dossierExport">Dossier Export Astra Agro Trade</button><p>Facture proforma, packing list, certificat d’origine, phytosanitaire, COA, photos de scellés.</p></div><button type="button" class="btn primary" data-topic="dossierExport">Ouvrir & Imprimer</button></div>
-        <div class="card"><div><span class="tag">Clause</span><br><button type="button" class="title-link" data-topic="clauseLitige">Clause de tolérance, inspection & litiges</button><p>Inspection tierce avant fermeture du conteneur et procédure contradictoire.</p></div><button type="button" class="btn" data-topic="clauseLitige">Ouvrir & Imprimer</button></div>
+        <div class="card">
+          <div>
+            <span class="tag">Dossiers export</span>
+            <button type="button" class="title-link" data-topic="dossierExport">Pièces du dossier &amp; Incoterms</button>
+            <p>Facture proforma, packing list, certificat d’origine, COA, phytosanitaire, B/L et scellé.</p>
+          </div>
+          <button type="button" class="btn" data-topic="dossierExport">Lire l’explication complète</button>
+        </div>
+        <div class="card">
+          <div>
+            <span class="tag">Litiges</span>
+            <button type="button" class="title-link" data-topic="clauseLitige">Tolérance, inspection &amp; contradiction</button>
+            <p>Seuils d’écart, échantillon témoin scellé, délais de réclamation et inspection tierce.</p>
+          </div>
+          <button type="button" class="btn" data-topic="clauseLitige">Lire l’explication complète</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3 style="margin:0 0 6px;color:#ffe7a3;">Check-list « Dossier prêt avant départ »</h3>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox" /> Facture proforma &amp; packing list alignées</label>
+          <label class="check-item"><input type="checkbox" /> COA daté &amp; humidité moyenne ≤ 12 %</label>
+          <label class="check-item"><input type="checkbox" /> Photos d’empotage &amp; numéro de scellé</label>
+          <label class="check-item"><input type="checkbox" /> Mentions d’origine &amp; marquage import vérifiés</label>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h2 class="sec" style="margin:0 0 6px;">Générateur de Devis / Proforma (Astra Agro Trade Pro)</h2>
+        <p class="lead">Calculez un devis indicatif pour vos acheteurs du Golfe et imprimez-le en PDF depuis Microsoft Edge.</p>
+        <div class="form-grid">
+          <div><label for="qRef">N° Devis</label><input id="qRef" value="DEV-AAT-2026-001" /></div>
+          <div><label for="qClient">Client / Société</label><input id="qClient" value="Gulf Feed & Camel Co." /></div>
+          <div>
+            <label for="qPort">Port de destination</label>
+            <select id="qPort">
+              <option value="Dammam (KSA)">Dammam (KSA)</option>
+              <option value="Jeddah (KSA)">Jeddah (KSA)</option>
+              <option value="Jebel Ali (UAE)">Jebel Ali (UAE)</option>
+            </select>
+          </div>
+          <div>
+            <label for="qIncoterm">Incoterm</label>
+            <select id="qIncoterm">
+              <option value="CIF">CIF</option>
+              <option value="CFR">CFR</option>
+              <option value="FOB">FOB</option>
+            </select>
+          </div>
+          <div><label for="qTons">Volume (tonnes)</label><input id="qTons" type="number" min="1" step="1" value="50" /></div>
+          <div><label for="qPrice">Prix unitaire (USD / t)</label><input id="qPrice" type="number" min="1" step="1" value="320" /></div>
+        </div>
+        <div id="quotePreview" class="quote-box"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+          <button type="button" class="btn primary" id="quotePrintBtn">Imprimer / Exporter PDF</button>
+          <button type="button" class="btn" id="quoteCopyBtn">Copier le texte du devis</button>
+        </div>
       </div>
     </section>
 
     <section id="page-gcc" class="page">
-      <h2>Gouvernance & coordonnées</h2>
-      <div class="card">
-        <label>BP Abidjan : <input id="bpInput" value="BP Abidjan — Côte d’Ivoire (à compléter)" style="width:100%;padding:8px;margin-top:4px;"></label>
-        <label>Téléphone : <input id="phoneInput" value="+69 89 43 69 89 43 16 18" style="width:100%;padding:8px;margin-top:4px;"></label>
+      <h2 class="sec">Gouvernance Golfe</h2>
+      <p class="lead">Ce qu’attendent les importateurs d’Arabie saoudite et des Émirats : cohérence documentaire, marquage lisible, traçabilité de lot et interlocuteur identifiable.</p>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="tag">Marchés GCC</span>
+            <button type="button" class="title-link" data-topic="conformiteGcc">Exigences KSA &amp; Émirats</button>
+            <p>Étiquetage, codes douaniers, certificats requis, ports d’entrée et pré-validation importateur.</p>
+          </div>
+          <button type="button" class="btn" data-topic="conformiteGcc">Lire l’explication complète</button>
+        </div>
+      </div>
+      <h2 class="sec">Coordonnées (sauvegarde automatique locale)</h2>
+      <div class="contact-edit">
+        <div><label for="bpInput">BP Abidjan</label><input id="bpInput" value="BP Abidjan — Côte d’Ivoire" /></div>
+        <div><label for="phoneInput">Téléphone</label><input id="phoneInput" value="+225 00 00 00 00 00" /></div>
+        <div><label for="emailInput">E-mail</label><input id="emailInput" value="export@astra-agro-trade.pro" /></div>
+      </div>
+      <div class="note-box">
+        <strong>Note :</strong> remplacez le téléphone et l’e-mail par vos coordonnées officielles avant envoi aux partenaires KSA / UAE.
       </div>
     </section>
   </main>
 
-  <aside class="sticky-annex" aria-label="Annexe rapide">
-    <div>
-      <strong>Astra Agro Trade</strong> · <span id="annexLabel">Dossier Export (≤ 12 %)</span>
+  <dialog id="topicModal">
+    <div class="modal-head">
+      <strong id="modalTitle">Fiche</strong>
+      <button type="button" class="btn" id="modalClose">Fermer</button>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;">
-      <button type="button" class="btn primary" data-topic="dossierExport" data-i18n="annexOpen">Ouvrir fiche</button>
-      <button type="button" class="btn" data-page="media" data-i18n="navMedia">Galerie</button>
-      <button type="button" class="btn" id="scrollTopBtn" data-i18n="annexTop">Haut</button>
-    </div>
-  </aside>
-
-  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box">
-      <div class="modal-head">
-        <strong id="modalTitle">Fiche</strong>
-        <button type="button" class="btn" id="modalCloseBtn">Fermer</button>
-      </div>
-      <div class="modal-body">
-        <div class="doc-sheet">
-          <div id="modalIntro" style="font-weight:700;color:var(--teal);"></div>
-          <ul id="modalPoints"></ul>
-          <div class="doc-meta" id="modalMeta"></div>
-        </div>
-      </div>
-      <div class="modal-foot">
-        <button type="button" class="btn" id="txtDownloadBtn">Télécharger (.txt)</button>
-        <button type="button" class="btn primary" id="printSheetBtn">Imprimer / Enregistrer PDF</button>
+    <div class="modal-body">
+      <div class="modal-kicker" id="modalKicker"></div>
+      <p class="modal-summary" id="modalSummary"></p>
+      <p id="modalText" style="margin:0;color:var(--muted);"></p>
+      <div class="modal-detail" id="modalDetail"></div>
+      <div class="modal-cols">
+        <div class="modal-box"><h4>Caractéristiques</h4><ul id="modalPoints"></ul></div>
+        <div class="modal-box"><h4>Contrôle &amp; preuves</h4><ul id="modalControl"></ul></div>
+        <div class="modal-box"><h4>Vigilance &amp; conduite</h4><ul id="modalWatch"></ul></div>
       </div>
     </div>
-  </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="modalCopy">Copier la fiche</button>
+      <button type="button" class="btn" id="modalPrint">Imprimer / PDF</button>
+      <button type="button" class="btn primary" id="modalOk">Fermer</button>
+    </div>
+  </dialog>
 
   <footer>
     <div class="foot-wrap">
-      <div id="footAddr"><strong>Astra Agro Trade</strong> · BP Abidjan — Côte d’Ivoire (à compléter)</div>
-      <div id="footContact">Tél. : +69 89 43 69 89 43 16 18 · FR / EN / AR / EL</div>
+      <div id="footAddr"><strong>Astra Agro Trade Pro</strong> · BP Abidjan — Côte d’Ivoire</div>
+      <div id="footContact">Tél. : +225 00 00 00 00 00 · export@astra-agro-trade.pro</div>
     </div>
   </footer>
 
   <script>
     (function () {
-      const TOPICS = {
-        nutritionCameline: { intro: "Périmètre 100 % camelin", title: "Nécessités nutritionnelles du chameau & sourcing clair", points: ["Fibres sèches structurantes pour la rumination.", "Références fourragères riches en protéines (type luzerne selon contrat et disponibilité).", "Soutien minéral et hydratation ; séparation stricte entre origine agronomique et coordination logistique."] },
-        sourcingRegional: { intro: "Origine & coordination", title: "Côte d’Ivoire, voisinage & partenaires fourragers", points: ["Coordination documentaire et portuaire à Abidjan.", "Sourcing complémentaire dans les pays voisins éligibles et partenaires fourragers spécialisés.", "Aucune allégation de culture locale fictive."] },
-        afriqueSols: { intro: "Perspective terroir", title: "Histoire africaine, sols & émergence portuaire", points: ["Continuité des échanges vers la péninsule arabique.", "Maîtrise post-récolte (séchage, tri, stabilisation) pour compenser l’humidité ambiante."] },
-        chaineQualite: { intro: "Traçabilité ≤ 12 %", title: "Chaîne complète : achat, séchage, contrôle 12 %, sanitaire & transport", points: ["1) Achat sourcé et identification de lot.", "2) Séchage maîtrisé et contrôle sonde ≤ 12 % + COA.", "3) Certificats phytosanitaires/sanitaires, conteneur sec/ventilé, scellé numéroté et preuves photo/vidéo."] },
-        passportLot: { intro: "Supervision lot", title: "Passeport de lot & journal d’audit", points: ["Référence lot, date de mesure, moyenne d’humidité (≤ 12 %), numéro de scellé, port de destination (Dammam / Jebel Ali)."] },
-        santeCamelinCaprin: { intro: "Repères vétérinaires", title: "Symptômes & prévention : Chameau (et repère Caprin)", points: ["Transitions alimentaires progressives, eau propre et surveillance du flanc.", "Isolement immédiat et avis vétérinaire en cas d’alerte."] },
-        dossierExport: { intro: "Synthèse acheteur GCC", title: "Dossier Export Astra Agro Trade", points: ["Périmètre : nutrition cameline (cible ≤ 12 % d’humidité).", "Pièces : facture proforma, packing list, certificat d’origine, certificats sanitaires/phytosanitaires, COA, photos de scellés."] },
-        clauseLitige: { intro: "Cadre contractuel", title: "Clause de tolérance, inspection & litiges", points: ["Inspection tierce avant fermeture du conteneur.", "Procédure contradictoire documentée en cas d’écart constaté au port d’arrivée."] }
-      };
+      const STORAGE_CONTACT = "astra_agro_pro_contact_v3";
+      const STORAGE_MEDIA = "astra_agro_pro_media_v3";
 
       const I18N = {
-        fr: { heroTitle: "Nutrition cameline structurée, traçabilité vérifiable et discipline d’export.", heroLead: "Coordination basée à Abidjan vers l’Arabie saoudite et les Émirats arabes unis. Chaque fiche ouvre une fenêtre complète avec mentions, téléchargement (.txt) et impression PDF.", navHome: "Accueil", navMedia: "Galerie Paille & Vidéos", navScope: "Périmètre & Mentions", navChain: "Chaîne & 12 %", navHealth: "Santé & Nutrition", navContracts: "Dossiers & Mentions", navGcc: "Gouvernance Golfe", btnBrief: "Ouvrir le dossier complet", btnMedia: "Galerie paille & vidéos", annexOpen: "Ouvrir fiche", annexTop: "Haut" },
-        en: { heroTitle: "Structured camel nutrition, verifiable traceability, and export discipline.", heroLead: "Coordination from Abidjan to Saudi Arabia and the UAE. Every sheet opens a full window with clauses, .txt download, and print/PDF.", navHome: "Home", navMedia: "Straw & Video Gallery", navScope: "Scope & Notices", navChain: "Chain & 12%", navHealth: "Health & Nutrition", navContracts: "Dossiers & Clauses", navGcc: "Gulf Governance", btnBrief: "Open full dossier", btnMedia: "Straw & video gallery", annexOpen: "Open sheet", annexTop: "Top" },
-        ar: { heroTitle: "تغذية إبل منظمة وتتبع قابل للتحقق وانضباط في التصدير.", heroLead: "تنسيق من أبيدجان نحو السعودية والإمارات. تفتح كل بطاقة نافذة كاملة مع البنود والتنزيل والطباعة.", navHome: "الرئيسية", navMedia: "معرض القش والفيديو", navScope: "النطاق والبيانات", navChain: "السلسلة و12%", navHealth: "الصحة والتغذية", navContracts: "الملفات والبنود", navGcc: "حوكمة الخليج", btnBrief: "فتح الملف الكامل", btnMedia: "معرض القش والفيديو", annexOpen: "فتح البطاقة", annexTop: "أعلى" },
-        el: { heroTitle: "Δομημένη διατροφή καμήλας, επαληθεύσιμη ιχνηλασιμότητα και πειθαρχία εξαγωγών.", heroLead: "Συντονισμός από το Αμπιτζάν προς Σαουδική Αραβία και ΗΑΕ. Κάθε κάρτα ανοίγει πλήρες παράθυρο με όρους, λήψη και εκτύπωση.", navHome: "Αρχική", navMedia: "Γκαλερί Άχυρου & Βίντεο", navScope: "Πεδίο & Σημειώσεις", navChain: "Αλυσίδα & 12%", navHealth: "Υγεία & Διατροφή", navContracts: "Φάκελοι & Όροι", navGcc: "Διακυβέρνηση Κόλπου", btnBrief: "Άνοιγμα φακέλου", btnMedia: "Γκαλερί άχυρου", annexOpen: "Άνοιγμα", annexTop: "Πάνω" }
+        fr: {
+          navHome: "Accueil", navMedia: "Galerie paille & vidéos", navScope: "Périmètre & Mentions",
+          navAuto: "Autofilière", navChain: "Chaîne ≤ 12 %", navHealth: "Santé & Nutrition",
+          navContracts: "Dossiers & Devis", navGcc: "Gouvernance Golfe",
+          heroTitle: "Astra Agro Trade Pro",
+          heroDesc: "Vitrine opérationnelle unifiée pour les marchés du Golfe : deux filières complémentaires, autofilière sans rupture de preuve, chaîne ≤ 12 %, fiches cliniques complètes, dossiers d’export, devis proforma et gouvernance GCC.",
+          btnF1: "Filière 1 : Nutrition cameline", btnF2: "Filière 2 : Sèches & fourrages", btnAuto: "Espace Autofilière",
+          compTitle: "Comparatif direct des deux filières"
+        },
+        en: {
+          navHome: "Home", navMedia: "Straw & Video Gallery", navScope: "Scope & Notices",
+          navAuto: "Self-Chain", navChain: "≤ 12% Chain", navHealth: "Health & Nutrition",
+          navContracts: "Files & Quotes", navGcc: "Gulf Governance",
+          heroTitle: "Astra Agro Trade Pro",
+          heroDesc: "Unified GCC trade showcase: two complementary streams, unbroken self-chain proof, ≤ 12% chain, full clinical briefs, export files, proforma quotes, and Gulf governance.",
+          btnF1: "Stream 1: Camel Nutrition", btnF2: "Stream 2: Dry & Forage", btnAuto: "Self-Chain Desk",
+          compTitle: "Direct comparison of both streams"
+        },
+        ar: {
+          navHome: "الرئيسية", navMedia: "معرض التبن والفيديو", navScope: "النطاق والبيانات",
+          navAuto: "السلسلة الذاتية", navChain: "سلسلة ≤ 12%", navHealth: "الصحة والتغذية",
+          navContracts: "الملفات والعروض", navGcc: "حوكمة الخليج",
+          heroTitle: "أسترا أغرو تريد برو",
+          heroDesc: "منصة تشغيلية متكاملة لأسواق الخليج: مساران متكاملان، سلسلة ذاتية موثقة، ضبط رطوبة ≤ 12%، تنبيهات سريرية، ملفات تصدير وعروض أسعار وحوكمة خليجية.",
+          btnF1: "المسار 1: تغذية الإبل", btnF2: "المسار 2: المواد الجافة والأعلاف", btnAuto: "قسم السلسلة الذاتية",
+          compTitle: "مقارنة مباشرة بين المسارين"
+        },
+        el: {
+          navHome: "Αρχική", navMedia: "Γκαλερί & Βίντεο", navScope: "Πεδίο & Στοιχεία",
+          navAuto: "Αυτο-αλυσίδα", navChain: "Αλυσίδα ≤ 12%", navHealth: "Υγεία & Διατροφή",
+          navContracts: "Φάκελοι & Προσφορές", navGcc: "Διακυβέρνηση Κόλπου",
+          heroTitle: "Astra Agro Trade Pro",
+          heroDesc: "Ενιαία βιτρίνα για τον Κόλπο: δύο συμπληρωματικές ροές, αυτο-αλυσίδα χωρίς κενά, αλυσίδα ≤ 12%, κλινικοί οδηγοί, φάκελοι εξαγωγής, προσφορές και διακυβέρνηση GCC.",
+          btnF1: "Ροή 1: Διατροφή καμήλας", btnF2: "Ροή 2: Ξηρές & ζωοτροφές", btnAuto: "Χώρος Αυτο-αλυσίδας",
+          compTitle: "Άμεση σύγκριση των δύο ροών"
+        }
       };
 
-      let currentTopic = null;
-      const backdrop = document.getElementById("modalBackdrop");
-      const modalTitle = document.getElementById("modalTitle");
-      const modalIntro = document.getElementById("modalIntro");
-      const modalPoints = document.getElementById("modalPoints");
-      const modalMeta = document.getElementById("modalMeta");
-      const annexLabel = document.getElementById("annexLabel");
+      const TOPICS = {
+        filiereCameline: {
+          kicker: "Filière 1 · Nutrition cameline",
+          title: "Nutrition cameline & sous-secteurs",
+          summary: "Fibres longues structurantes, équilibre hydrique et traçabilité par lot.",
+          text: "Axe dédié aux besoins alimentaires du chameau : fibres longues non poussiéreuses pour la rumination, compléments sur cahier des charges, eau propre et suivi par lot.",
+          detail: "Pourquoi c’est critique : le système digestif du camelin dépend d’un apport régulier en fibres longues pour maintenir la motricité ruminale et limiter les troubles métaboliques. Chaque lot doit indiquer l’origine déclarée, le taux d’humidité ≤ 12 % et l’absence de corps étrangers ou moisissures.",
+          points: ["Fibres longues structurantes", "Compléments selon cahier", "Suivi de lot documenté"],
+          control: ["Humidité cible ≤ 12 %", "Cohérence étiquette / lot", "Photo d’ouverture de balle"],
+          watch: ["Aucune allégation médicale", "Validation vétérinaire locale"]
+        },
+        filiereSechesFourrages: {
+          kicker: "Filière 2 · Sèches & fourrages",
+          title: "Matières sèches, sons, tourteaux & fourrages",
+          summary: "Calibrage granulométrique, propreté et lots séparés hors seul périmètre camelin.",
+          text: "Deuxième filière couvrant les issues/sons tamisés, tourteaux et coproduits calibrés, ainsi que les balles de fibres sèches. Chaque lot garde son code propre et son poids net/brut.",
+          detail: "Organisation commerciale : séparation stricte des codes de lots pour éviter tout mélange entre sons/issues, tourteaux et balles sèches. Le poids net/brut doit concorder avec la packing list et le certificat d’analyse (COA).",
+          points: ["Sons & issues tamisés", "Tourteaux & coproduits calibrés", "Balles / fibres sèches"],
+          control: ["Sondage multi-points ≤ 12 %", "Packing list alignée au poids net", "Scellé conteneur numéroté"],
+          watch: ["Échauffement en sac ou balle", "Règles d’entrée par produit"]
+        },
+        autofiliereCadre: {
+          kicker: "Autofilière · Pilotage",
+          title: "Cadre & étapes de l’autofilière",
+          summary: "Continuité opérationnelle entre collecte, contrôle ≤ 12 %, dossier et scellés.",
+          text: "L’autofilière organise les deux filières sous un suivi unique : qualification du lot, stabilisation/séchage, contrôle d’humidité, empotage et archivage des preuves.",
+          detail: "Étapes clés : (1) qualification origine & fournisseur, (2) séchage/stabilisation ≤ 12 %, (3) sondage multi-points + COA, (4) empotage filmé/photographié, (5) scellage et remise du passeport de lot.",
+          points: ["Code lot unique", "Double filière structurée", "Journal d’empotage"],
+          control: ["Vérification avant scellage", "Croisement COA / BL"],
+          watch: ["Mélange de lots", "Écarts de délais"]
+        },
+        sourcingClair: {
+          kicker: "Périmètre & Mentions",
+          title: "Origine, sourcing & transparence",
+          summary: "Séparer la coordination à BP Abidjan, l’origine agronomique et la conformité import.",
+          text: "Les mentions précisent clairement la provenance déclarée du lot, le rôle des partenaires spécialisés et les validations exigées par l’acheteur et les autorités.",
+          detail: "Crédibilité Golfe : les acheteurs KSA/UAE exigent une distinction nette entre le bureau de coordination (BP Abidjan), l’origine agronomique déclarée et les certificats douaniers/sanitaires.",
+          points: ["Origine déclarée par lot", "Rôle logistique explicite", "Mentions vérifiables"],
+          control: ["Cohérence facture / origine", "Historique photo"],
+          watch: ["Certificats expirés", "Mentions ambiguës"]
+        },
+        controleHumidite: {
+          kicker: "Chaîne ≤ 12 %",
+          title: "Sondage multi-points ≤ 12 % & COA",
+          summary: "Limiter la fermentation, les moisissures et l’échauffement en conteneur.",
+          text: "Contrôle multi-points sur balles/sacs avant fermeture, croisé avec l’aspect visuel, la température et le certificat d’analyse rattaché au lot.",
+          detail: "Pourquoi ≤ 12 % : au-dessus de ce seuil, le transport maritime en conteneur favorise la condensation, la fermentation, l’échauffement et le développement fongique, avec risque de refus à l’arrivée.",
+          points: ["Sondage ≥ 24 points (repère)", "COA rattaché au lot", "Contrôle odeur / aspect"],
+          control: ["Relevés datés", "Validation avant départ"],
+          watch: ["Poches d’humidité", "Stockage au sol"]
+        },
+        passeportLot: {
+          kicker: "Chaîne ≤ 12 %",
+          title: "Passeport de lot & scellés",
+          summary: "Identifiant reliant l’échantillon, le taux d’humidité, les photos et le scellé.",
+          text: "Document récapitulatif regroupant référence de lot, date, humidité mesurée, poids net/brut, photos d’empotage et numéro de scellé.",
+          detail: "Chaîne de preuve : tout litige portuaire se règle plus vite si le numéro de scellé sur le conteneur correspond exactement aux photos d’empotage et au COA archivé.",
+          points: ["Référence & date", "Humidité ≤ 12 %", "Scellé numéroté"],
+          control: ["Vérification à l’arrivée", "Archivage complet"],
+          watch: ["Scellé altéré", "Écart de poids"]
+        },
+        santeCameline: {
+          kicker: "Santé & Nutrition",
+          title: "Symptômes, alertes & prévention cameline",
+          summary: "Surcharge/acidose, cétose/acidocétose, météorisme, déshydratation, insolation, parasitisme et avortement.",
+          text: "Repères cliniques de vigilance pour l’élevage camelin. Ce guide ne remplace pas un diagnostic vétérinaire sur place.",
+          detail: "• Surcharge / acidose : excès brutal de concentrés ou céréales -> abattement, refus d’aliment, diarrhée, arrêt de rumination.\n• Cétose / acidocétose : déficit énergétique sévère (fin de gestation/lactation) -> amaigrissement rapide, odeur acétonique, prostration.\n• Météorisme / tympanisme : accumulation de gaz -> distension du flanc gauche, détresse respiratoire.\n• Déshydratation : manque d’eau ou coup de chaleur -> plis cutanés persistants, muqueuses sèches, baisse d’urine.\n• Insolation : exposition solaire intense -> halètement, hyperthermie, démarche titubante, mise à l’ombre + refroidissement progressif.\n• Parasitisme : pelage terne, anémie, baisse d’état -> vermifugation ciblée selon avis vétérinaire.\n• Risque d’avortement : stress thermique, carences, toxines/moisissures ou infections -> isolement immédiat de la femelle et contrôle du lot fourrager.",
+          points: ["Transitions sur 7 à 14 jours", "Surveillance du flanc & rumination", "Eau propre, sel & minéraux"],
+          control: ["Registre d’élevage & lots", "Retrait immédiat de tout lot douteux"],
+          watch: ["Isolement immédiat", "Intervention vétérinaire urgente"]
+        },
+        rationsFourrages: {
+          kicker: "Santé & Nutrition",
+          title: "Rations sèches & conduites d’élevage",
+          summary: "Adapter les fibres sèches, sons et tourteaux selon l’espèce et le stade.",
+          text: "Ajuster la part de fibres longues et de coproduits secs selon l’âge, l’état corporel et les recommandations vétérinaires locales.",
+          detail: "Bonne pratique : éviter les changements brusques de ration, fractionner la distribution, maintenir les auges propres et vérifier l’absence de poussières irritantes ou de refus fermentés.",
+          points: ["Ratio fibres / concentrés", "Propreté des auges", "Distribution fractionnée"],
+          control: ["Suivi des refus", "Ajustement progressif"],
+          watch: ["Excès de fines", "Changement brutal"]
+        },
+        dossierExport: {
+          kicker: "Dossiers & Devis",
+          title: "Pièces du dossier & Incoterms",
+          summary: "Aligner proforma, packing list, origine, COA et Incoterms avant règlement.",
+          text: "Vérifier la cohérence des numéros de lot, devises, tolérances et ports nommés (FOB, CIF, CFR) sur l’ensemble des pièces.",
+          detail: "Dossiers à réunir : (1) Facture proforma / devis signé, (2) Packing list (poids net/brut & colisage), (3) Certificat d’origine, (4) COA humidité ≤ 12 %, (5) Certificat phytosanitaire / sanitaire requis, (6) B/L et photos du scellé.",
+          points: ["Proforma & packing list", "Origine, COA & phyto", "Incoterm & port nommé"],
+          control: ["Relecture croisée", "Validation bancaire/douane"],
+          watch: ["Discordance de poids", "Délais courts"]
+        },
+        clauseLitige: {
+          kicker: "Dossiers & Devis",
+          title: "Tolérance, inspection & contradiction",
+          summary: "Encadrer les écarts à l’arrivée par seuils écrits et échantillon témoin.",
+          text: "Définir la tolérance acceptable, la conservation d’un échantillon témoin scellé et le recours à une inspection tierce contradictoire.",
+          detail: "Sécurité contractuelle : fixer par écrit la marge de tolérance (humidité/poids), le délai de réclamation après rupture du scellé et la méthode d’analyse contradictoire.",
+          points: ["Seuils écrits", "Échantillon témoin", "Inspection tierce"],
+          control: ["Constats datés", "Procédure contradictoire"],
+          watch: ["Réclamations tardives", "Frais non cadrés"]
+        },
+        conformiteGcc: {
+          kicker: "Gouvernance Golfe",
+          title: "Exigences KSA & Émirats",
+          summary: "Vérifier étiquetage, codes douaniers et attestations avant embarquement.",
+          text: "Confirmer les exigences d’entrée propres au port de destination (Dammam, Jeddah, Jebel Ali) et la langue des marquages.",
+          detail: "Préparation GCC : anticiper les règles d’étiquetage (mentions claires, lots, poids), les codes HS et la pré-validation avec l’importateur local avant l’empotage.",
+          points: ["Étiquetage conforme", "Codes douaniers", "Manifeste aligné"],
+          control: ["Pré-validation importateur", "Archivage"],
+          watch: ["Blocage douanier", "Mentions manquantes"]
+        }
+      };
+
+      const modal = document.getElementById("topicModal");
+      let currentTopicKey = null;
 
       function showPage(id) {
-        document.querySelectorAll("section.page").forEach(function (s) { s.classList.remove("active"); });
-        const target = document.getElementById("page-" + id);
-        if (target) target.classList.add("active");
-        document.querySelectorAll("#nav button").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-page") === id); });
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.querySelectorAll("section.page").forEach(s => s.classList.remove("active"));
+        const el = document.getElementById("page-" + id);
+        if (el) el.classList.add("active");
+        document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.page === id));
       }
+
+      function fillList(id, arr) {
+        document.getElementById(id).innerHTML = (arr || []).map(x => "<li>" + x + "</li>").join("");
+      }
+
       function openTopic(key) {
         const t = TOPICS[key];
         if (!t) return;
-        currentTopic = t;
-        const bp = document.getElementById("bpInput").value;
-        const tel = document.getElementById("phoneInput").value;
-        annexLabel.textContent = t.title;
-        modalTitle.textContent = t.title;
-        modalIntro.textContent = t.intro;
-        modalPoints.innerHTML = t.points.map(function (p) { return "<li>" + p + "</li>"; }).join("");
-        modalMeta.textContent = "Astra Agro Trade · " + bp + " · " + tel + " · Document préparatoire à valider.";
-        backdrop.classList.add("open");
+        currentTopicKey = key;
+        document.getElementById("modalKicker").textContent = t.kicker;
+        document.getElementById("modalTitle").textContent = t.title;
+        document.getElementById("modalSummary").textContent = t.summary;
+        document.getElementById("modalText").textContent = t.text;
+        document.getElementById("modalDetail").innerHTML = (t.detail || "").replace(/\n/g, "<br />");
+        fillList("modalPoints", t.points);
+        fillList("modalControl", t.control);
+        fillList("modalWatch", t.watch);
+        if (typeof modal.showModal === "function") modal.showModal();
       }
-      function closeModal() { backdrop.classList.remove("open"); }
-      function setLang(lang) {
-        const dict = I18N[lang] || I18N.fr;
+
+      document.querySelectorAll(".brand[data-page], #nav button[data-page], [data-page].btn").forEach(el => {
+        el.addEventListener("click", () => showPage(el.dataset.page));
+      });
+
+      document.addEventListener("click", e => {
+        const btn = e.target.closest("[data-topic]");
+        if (btn) openTopic(btn.dataset.topic);
+      });
+
+      document.getElementById("modalClose").addEventListener("click", () => modal.close());
+      document.getElementById("modalOk").addEventListener("click", () => modal.close());
+      document.getElementById("modalPrint").addEventListener("click", () => window.print());
+      document.getElementById("modalCopy").addEventListener("click", () => {
+        const t = TOPICS[currentTopicKey];
+        if (!t) return;
+        const txt = t.title + "\n" + t.summary + "\n" + t.text + "\n" + (t.detail || "");
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
+        alert("Fiche copiée.");
+      });
+
+      function applyLang(lang) {
+        const pack = I18N[lang] || I18N.fr;
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-        document.querySelectorAll(".lang-bar button").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-lang") === lang); });
-        document.getElementById("heroTitle").textContent = dict.heroTitle;
-        document.getElementById("heroLead").textContent = dict.heroLead;
-        document.querySelectorAll("[data-i18n]").forEach(function (el) {
-          const k = el.getAttribute("data-i18n");
-          if (dict[k]) el.textContent = dict[k];
+        document.querySelectorAll(".lang-bar button").forEach(x => x.classList.toggle("active", x.dataset.lang === lang));
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.dataset.i18n;
+          if (pack[key]) el.textContent = pack[key];
         });
       }
-      function updateCalc() {
-        const w = Math.max(1, Number(document.getElementById("baleWeight").value) || 22);
-        const tons = Number(document.getElementById("containerType").value) || 24;
-        const bales = Math.round((tons * 1000) / w);
-        document.getElementById("calcOut").textContent = "Estimation : ~" + bales.toLocaleString("fr-FR") + " balles · Contrôle sonde ≥ 24 points (≤ 12 %).";
+
+      document.querySelectorAll(".lang-bar button").forEach(btn => {
+        btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+      });
+
+      function computeSim() {
+        const lot = document.getElementById("simLot").value.trim() || "LOT";
+        const filiere = document.getElementById("simFiliere").value;
+        const balles = Math.max(0, Number(document.getElementById("simBalles").value) || 0);
+        const poids = Math.max(0, Number(document.getElementById("simPoids").value) || 0);
+        const h1 = Number(document.getElementById("simH1").value) || 0;
+        const h2 = Number(document.getElementById("simH2").value) || 0;
+        const h3 = Number(document.getElementById("simH3").value) || 0;
+        const avg = ((h1 + h2 + h3) / 3).toFixed(2);
+        const totalKg = (balles * poids).toFixed(0);
+        const ok = Number(avg) <= 12;
+        const badge = ok
+          ? '<span class="status-pill status-ok">CONFORME ≤ 12 %</span>'
+          : '<span class="status-pill status-warn">HORS SEUIL (> 12 %)</span>';
+        document.getElementById("simOutput").innerHTML =
+          badge + " <strong>Lot " + lot + "</strong> · " + filiere + " · Poids estimé : <strong>" + totalKg + " kg</strong> · Moyenne humidité : <strong>" + avg + " %</strong>";
+        return { lot, filiere, balles, poids, totalKg: Number(totalKg), avgMoisture: Number(avg), compliant: ok };
       }
 
-      document.addEventListener("click", function (e) {
-        const pageEl = e.target.closest("[data-page]");
-        if (pageEl) { showPage(pageEl.getAttribute("data-page")); return; }
-        const topicEl = e.target.closest("[data-topic]");
-        if (topicEl) { openTopic(topicEl.getAttribute("data-topic")); return; }
-        const langEl = e.target.closest("[data-lang]");
-        if (langEl) { setLang(langEl.getAttribute("data-lang")); return; }
-        if (e.target === backdrop) closeModal();
+      ["simLot", "simFiliere", "simBalles", "simPoids", "simH1", "simH2", "simH3"].forEach(id => {
+        document.getElementById(id).addEventListener("input", computeSim);
+        document.getElementById(id).addEventListener("change", computeSim);
+      });
+      computeSim();
+
+      document.getElementById("simJsonBtn").addEventListener("click", () => {
+        const payload = JSON.stringify(computeSim(), null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(payload).catch(() => {});
+        alert("Résumé JSON prêt :\n\n" + payload);
       });
 
-      document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
-      document.getElementById("printSheetBtn").addEventListener("click", function () { window.print(); });
-      document.getElementById("scrollTopBtn").addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
-      document.getElementById("txtDownloadBtn").addEventListener("click", function () {
-        if (!currentTopic) return;
-        const text = currentTopic.title + "\n" + currentTopic.intro + "\n\n" + currentTopic.points.map(function (p) { return "- " + p; }).join("\n");
-        const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "astra-agro-trade-fiche.txt";
-        a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      function buildQuoteText() {
+        const ref = document.getElementById("qRef").value.trim() || "DEV";
+        const client = document.getElementById("qClient").value.trim() || "Client";
+        const port = document.getElementById("qPort").value;
+        const incoterm = document.getElementById("qIncoterm").value;
+        const tons = Math.max(0, Number(document.getElementById("qTons").value) || 0);
+        const price = Math.max(0, Number(document.getElementById("qPrice").value) || 0);
+        const total = (tons * price).toFixed(2);
+        const bp = document.getElementById("bpInput").value;
+        return {
+          total,
+          text: "Astra Agro Trade Pro (" + bp + ")\nDevis: " + ref + "\nClient: " + client + "\nDestination: " + port + " (" + incoterm + ")\nVolume: " + tons + " t × " + price + " USD/t = " + total + " USD\nSpécification: Humidité cible ≤ 12 %, COA + scellé de lot."
+        };
+      }
+
+      function renderQuote() {
+        const q = buildQuoteText();
+        document.getElementById("quotePreview").innerHTML =
+          "<strong>Total estimé : " + q.total + " USD</strong><br />" + q.text.replace(/\n/g, " · ");
+      }
+
+      ["qRef", "qClient", "qPort", "qIncoterm", "qTons", "qPrice"].forEach(id => {
+        document.getElementById(id).addEventListener("input", renderQuote);
+        document.getElementById(id).addEventListener("change", renderQuote);
+      });
+      renderQuote();
+
+      document.getElementById("quotePrintBtn").addEventListener("click", () => window.print());
+      document.getElementById("quoteCopyBtn").addEventListener("click", () => {
+        const q = buildQuoteText();
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(q.text).catch(() => {});
+        alert("Devis copié :\n\n" + q.text);
       });
 
-      document.getElementById("baleWeight").addEventListener("input", updateCalc);
-      document.getElementById("containerType").addEventListener("change", updateCalc);
-      document.getElementById("bpInput").addEventListener("input", function () {
-        document.getElementById("footAddr").innerHTML = "<strong>Astra Agro Trade</strong> · " + this.value;
-      });
-      document.getElementById("phoneInput").addEventListener("input", function () {
-        document.getElementById("footContact").textContent = "Tél. : " + this.value + " · FR / EN / AR / EL";
+      function syncFooter(save) {
+        const bp = document.getElementById("bpInput").value;
+        const tel = document.getElementById("phoneInput").value;
+        const mail = document.getElementById("emailInput").value;
+        document.getElementById("footAddr").innerHTML = "<strong>Astra Agro Trade Pro</strong> · " + bp;
+        document.getElementById("footContact").textContent = "Tél. : " + tel + " · " + mail;
+        renderQuote();
+        if (save) {
+          try { localStorage.setItem(STORAGE_CONTACT, JSON.stringify({ bp, tel, mail })); } catch (_) {}
+        }
+      }
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_CONTACT) || "null");
+        if (saved) {
+          if (saved.bp) document.getElementById("bpInput").value = saved.bp;
+          if (saved.tel) document.getElementById("phoneInput").value = saved.tel;
+          if (saved.mail) document.getElementById("emailInput").value = saved.mail;
+        }
+      } catch (_) {}
+      syncFooter(false);
+
+      ["bpInput", "phoneInput", "emailInput"].forEach(id => {
+        document.getElementById(id).addEventListener("input", () => syncFooter(true));
       });
 
       const mediaGrid = document.getElementById("mediaGrid");
-      function addMediaCard(title, mediaHtml, desc) {
+
+      function renderMediaItem(item, index) {
         const card = document.createElement("div");
         card.className = "media-card";
-        card.innerHTML = mediaHtml + '<div class="media-meta"><strong>' + title + '</strong><br>' + desc + '</div>';
+        const tag = item.type.startsWith("video/")
+          ? '<video src="' + item.src + '" controls></video>'
+          : '<img src="' + item.src + '" alt="' + item.name + '" />';
+        const noteVal = (item.note || "").replace(/"/g, "&quot;");
+        const delBtn = index >= 0 ? '<button type="button" class="btn" data-del="' + index + '">Retirer</button>' : "";
+        card.innerHTML =
+          tag +
+          '<div class="media-meta">' +
+          '<div class="media-row"><strong>' + item.name + '</strong>' + delBtn + '</div>' +
+          '<input class="media-note" data-note="' + index + '" placeholder="Lot / Scellé / Humidité..." value="' + noteVal + '" />' +
+          '</div>';
         mediaGrid.prepend(card);
       }
-      document.getElementById("mediaInput").addEventListener("change", function (e) {
-        Array.prototype.forEach.call(e.target.files, function (file) {
-          const url = URL.createObjectURL(file);
-          const html = file.type.indexOf("video/") === 0 ? '<video src="' + url + '" controls></video>' : '<img src="' + url + '" alt="' + file.name + '">';
-          addMediaCard(file.name, html, "Aperçu local · " + (file.size / 1048576).toFixed(2) + " Mo");
+
+      function loadSavedMedia() {
+        mediaGrid.innerHTML = "";
+        try {
+          const list = JSON.parse(localStorage.getItem(STORAGE_MEDIA) || "[]");
+          list.forEach((item, idx) => renderMediaItem(item, idx));
+        } catch (_) {}
+      }
+
+      mediaGrid.addEventListener("input", e => {
+        const inp = e.target.closest("[data-note]");
+        if (!inp) return;
+        const idx = Number(inp.dataset.note);
+        if (idx < 0) return;
+        try {
+          const list = JSON.parse(localStorage.getItem(STORAGE_MEDIA) || "[]");
+          if (list[idx]) {
+            list[idx].note = inp.value;
+            localStorage.setItem(STORAGE_MEDIA, JSON.stringify(list));
+          }
+        } catch (_) {}
+      });
+
+      mediaGrid.addEventListener("click", e => {
+        const btn = e.target.closest("[data-del]");
+        if (!btn) return;
+        const idx = Number(btn.dataset.del);
+        try {
+          const list = JSON.parse(localStorage.getItem(STORAGE_MEDIA) || "[]");
+          list.splice(idx, 1);
+          localStorage.setItem(STORAGE_MEDIA, JSON.stringify(list));
+          loadSavedMedia();
+        } catch (_) {}
+      });
+
+      document.getElementById("mediaInput").addEventListener("change", e => {
+        Array.from(e.target.files || []).forEach(file => {
+          const isSmallImage = file.type.startsWith("image/") && file.size < 2500000;
+          if (isSmallImage) {
+            const reader = new FileReader();
+            reader.onload = () => {
+              try {
+                const list = JSON.parse(localStorage.getItem(STORAGE_MEDIA) || "[]");
+                list.push({ name: file.name, type: file.type, src: reader.result, note: "" });
+                localStorage.setItem(STORAGE_MEDIA, JSON.stringify(list));
+                loadSavedMedia();
+              } catch (_) {
+                renderMediaItem({ name: file.name, type: file.type, src: URL.createObjectURL(file), note: "" }, -1);
+              }
+            };
+            reader.readAsDataURL(file);
+          } else {
+            renderMediaItem({ name: file.name, type: file.type, src: URL.createObjectURL(file), note: "" }, -1);
+          }
         });
       });
-      document.getElementById("addMediaUrlBtn").addEventListener("click", function () {
-        const title = (document.getElementById("mediaTitle").value || "Média terrain").trim();
-        const url = (document.getElementById("mediaUrl").value || "").trim();
-        if (!url) return;
-        const yt = url.match(/(?:youtu\.be\/|v=)([A-Za-z0-9_-]{6,})/);
-        const html = yt
-          ? '<iframe src="https://www.youtube.com/embed/' + yt[1] + '" allowfullscreen loading="lazy"></iframe>'
-          : (/\.mp4(\?|$)/i.test(url) ? '<video src="' + url + '" controls></video>' : '<img src="' + url + '" alt="' + title + '">');
-        addMediaCard(title, html, "Lien ajouté : " + url);
-        document.getElementById("mediaUrl").value = "";
-      });
+
+      loadSavedMedia();
     })();
   </script>
 </body>
