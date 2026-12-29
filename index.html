@@ -1,165 +1,457 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ASTRA AGRO TRADE — Portail B2B 20 Pages (FR / EN / AR)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Astra Agro Trade — Dossier B2B Côte d'Ivoire → Golfe</title>
   <style>
     :root {
-      --emerald: #0b3b2c; --emerald-dark: #07241b; --gold: #c69c3a;
-      --gold-light: #e7c97b; --sand: #f6f2e8; --paper: #ffffff;
-      --ink: #13221c; --muted: #52635c; --border: #dfd5c0;
+      --bg-dark: #0e1312;
+      --bg-panel: #161d1b;
+      --sand-light: #efe3c8;
+      --sand-mid: #d7be8d;
+      --gold: #c69c3a;
+      --ink-book: #231f1a;
+      --ink-muted: #5a5247;
+      --ink-light: #f4efe4;
+      --border-soft: rgba(198, 156, 58, 0.28);
+      --camel-bg: none;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--sand); color: var(--ink); line-height: 1.65; }
-    body[dir="rtl"] { font-family: 'Cairo', sans-serif; }
-    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
-    body[dir="rtl"] h1, body[dir="rtl"] h2, body[dir="rtl"] h3, body[dir="rtl"] .serif { font-family: 'Cairo', sans-serif; }
 
-    header { position: sticky; top: 0; z-index: 40; background: rgba(7,36,27,0.97); border-bottom: 1px solid rgba(198,156,58,0.4); color: #fff; }
-    .topbar { max-width: 1320px; margin: 0 auto; padding: 0.7rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 0.75rem; color: #fff; text-decoration: none; }
-    .brand img { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; border: 1px solid var(--gold); background: var(--emerald); }
-    .brand strong { display: block; font-size: 1.2rem; letter-spacing: 0.12em; color: var(--gold-light); }
-    .brand span { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: #e5ece8; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
-    .lang-bar { display: flex; border: 1px solid rgba(198,156,58,0.55); border-radius: 999px; overflow: hidden; }
-    .lang-bar button { background: transparent; color: #fff; border: 0; padding: 0.35rem 0.75rem; cursor: pointer; font-weight: 600; font-size: 0.8rem; }
-    .lang-bar button.active { background: var(--gold); color: var(--emerald-dark); }
+    body {
+      margin: 0;
+      background: var(--bg-dark);
+      color: var(--ink-light);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.78;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-    .page-nav { background: var(--emerald-dark); border-top: 1px solid rgba(255,255,255,0.08); padding: 0.5rem 1.25rem; overflow-x: auto; white-space: nowrap; }
-    .page-nav-inner { max-width: 1320px; margin: 0 auto; display: flex; gap: 0.35rem; }
-    .page-btn { background: rgba(255,255,255,0.06); color: #edf2ef; border: 1px solid rgba(198,156,58,0.25); border-radius: 999px; padding: 0.32rem 0.75rem; font-size: 0.78rem; cursor: pointer; }
-    .page-btn.active { background: var(--gold); color: var(--emerald-dark); font-weight: 700; border-color: var(--gold); }
+    /* Filigrane chameau discret au-dessus du fond, sans bloquer le clic */
+    .camel-watermark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.06;
+      background-image: var(--camel-bg), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'%3E%3Cpath fill='%23d7be8d' d='M160 360c25-5 40-35 55-75 18-48 45-95 95-95 36 0 58 26 78 48 18-24 44-42 78-42 48 0 84 36 104 92l56 12c16 4 28 18 28 34 0 12-8 22-20 25l-24 5v86h-32v-76H478v76h-32v-74H310v74h-32v-88l-46 18c-28 11-56 4-72-24z'/%3E%3C/svg%3E");
+      background-position: center 62%;
+      background-repeat: no-repeat;
+      background-size: 68% auto;
+    }
 
-    main { max-width: 1320px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
-    .page { display: none; }
-    .page.active { display: block; }
-    .card { background: var(--paper); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem; box-shadow: 0 6px 20px rgba(19,34,28,0.05); margin-bottom: 1.25rem; }
-    .card h2 { color: var(--emerald); font-size: 1.85rem; margin-bottom: 0.5rem; }
-    .badge { display: inline-block; padding: 0.22rem 0.7rem; border-radius: 999px; background: rgba(198,156,58,0.16); color: var(--emerald); font-weight: 700; font-size: 0.76rem; margin-bottom: 0.65rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
-    .media-preview { width: 100%; max-height: 280px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); margin-top: 0.6rem; }
-    video { width: 100%; border-radius: 10px; background: #000; margin-top: 0.6rem; }
-    input, button.action { padding: 0.55rem 0.85rem; border-radius: 8px; border: 1px solid var(--border); font-size: 0.9rem; }
-    button.action { background: var(--emerald); color: #fff; border: 0; cursor: pointer; font-weight: 600; }
-    footer { background: var(--emerald-dark); color: #dce6e1; padding: 1.75rem 1.25rem; border-top: 2px solid var(--gold); }
-    .footer-inner { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
-    .gold { color: var(--gold-light); }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px 72px;
+    }
+
+    /* Barre supérieure */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .brand-wordmark {
+      font-size: 1.25rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sand-light);
+      font-weight: 600;
+    }
+
+    .lang-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .lang-bar button {
+      background: transparent;
+      color: var(--sand-light);
+      border: 1px solid var(--border-soft);
+      padding: 6px 12px;
+      cursor: pointer;
+      font-family: Georgia, serif;
+      font-size: 0.85rem;
+      border-radius: 3px;
+    }
+
+    .lang-bar button.active {
+      background: var(--gold);
+      color: #14120e;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Bandeau sable / désert en tête */
+    .hero-sand {
+      margin-top: 22px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: linear-gradient(180deg, #e7d4ae 0%, #cfb076 58%, #9e7b3f 100%);
+      color: var(--ink-book);
+      position: relative;
+    }
+
+    .dune-svg {
+      display: block;
+      width: 100%;
+      height: 118px;
+    }
+
+    .hero-content {
+      padding: 28px 34px 36px;
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .crest {
+      width: 116px;
+      height: 116px;
+    }
+
+    .hero-kicker {
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #4a3719;
+      margin: 0 0 8px;
+    }
+
+    .hero-content h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      line-height: 1.18;
+      font-weight: 600;
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: 1.06rem;
+      max-width: 66ch;
+    }
+
+    /* Corps éditorial style livre */
+    .book-sheet {
+      margin-top: 28px;
+      background: #f6f0e3;
+      color: var(--ink-book);
+      border-radius: 8px;
+      padding: 36px 38px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(198, 156, 58, 0.35);
+    }
+
+    .book-sheet h2 {
+      margin: 0 0 14px;
+      font-size: 1.55rem;
+      border-bottom: 1px solid rgba(35, 31, 26, 0.18);
+      padding-bottom: 8px;
+    }
+
+    .book-sheet p {
+      margin: 0 0 16px;
+      font-size: 1.04rem;
+      text-align: justify;
+    }
+
+    .dropcap::first-letter {
+      float: left;
+      font-size: 3.1rem;
+      line-height: 0.85;
+      padding: 6px 10px 2px 0;
+      color: #7d5b1e;
+      font-weight: 600;
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 22px 0 8px;
+    }
+
+    .diff-card {
+      background: #efe6d2;
+      border: 1px solid rgba(125, 91, 30, 0.28);
+      border-radius: 6px;
+      padding: 18px;
+    }
+
+    .diff-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: #4a3410;
+    }
+
+    .diff-card p {
+      margin: 0;
+      font-size: 0.96rem;
+      text-align: left;
+    }
+
+    /* 20 chapitres / dossiers */
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    details.chapter {
+      background: #fffaf0;
+      border: 1px solid rgba(35, 31, 26, 0.18);
+      border-radius: 5px;
+      padding: 12px 14px;
+    }
+
+    details.chapter summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: #2c2317;
+    }
+
+    details.chapter p {
+      margin: 10px 0 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      text-align: left;
+    }
+
+    /* Audit Bridge */
+    .audit-box {
+      margin-top: 26px;
+      background: var(--bg-panel);
+      color: var(--ink-light);
+      border-radius: 8px;
+      padding: 28px 32px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .audit-box h2 {
+      margin: 0 0 10px;
+      color: var(--sand-light);
+      font-size: 1.45rem;
+    }
+
+    .audit-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .slot {
+      border: 1px dashed var(--gold);
+      border-radius: 6px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .slot strong {
+      display: block;
+      color: var(--sand-mid);
+      margin-bottom: 6px;
+    }
+
+    .slot code {
+      font-size: 0.85rem;
+      color: #d8d2c5;
+    }
+
+    @media (max-width: 720px) {
+      .hero-content { grid-template-columns: 1fr; text-align: center; }
+      .crest { margin: 0 auto; }
+      .book-sheet { padding: 24px 20px; }
+      .book-sheet p { text-align: left; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="topbar">
-      <a class="brand" href="#p1" onclick="showPage('p1')">
-        <img src="assets/logo-astra.png" alt="Logo Astra Agro Trade" onerror="this.style.display='none'" />
-        <div>
-          <strong>ASTRA AGRO TRADE</strong>
-          <span>Portail B2B 20 Pages • CI → Golfe</span>
-        </div>
-      </a>
-      <div class="lang-bar">
-        <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
-        <button id="btn-en" onclick="setLang('en')">EN</button>
-        <button id="btn-ar" onclick="setLang('ar')">العربية</button>
+  <div class="camel-watermark" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand-wordmark">Astra Agro Trade</div>
+      <div class="lang-bar" role="group" aria-label="Langues">
+        <button type="button" class="active" data-lang="fr">FR</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="ar">AR</button>
+        <button type="button" title="Grec — Bureau Europe">EL</button>
+        <button type="button" title="Italien — Bureau Europe">IT</button>
       </div>
-    </div>
-    <nav class="page-nav"><div class="page-nav-inner" id="navButtons"></div></nav>
-  </header>
+    </header>
 
-  <main id="pagesContainer"></main>
+    <section class="hero-sand">
+      <svg class="dune-svg" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#b99352" d="M0,78 Q280,18 620,76 T1200,56 L1200,140 L0,140 Z" />
+        <path fill="#8e6b32" d="M0,104 Q360,54 740,102 T1200,88 L1200,140 L0,140 Z" />
+      </svg>
 
-  <footer>
-    <div class="footer-inner">
-      <div><strong class="gold">ASTRA AGRO TRADE</strong><p>Nutrition cameline B2B • Côte d'Ivoire → Golfe</p></div>
-      <div><strong class="gold">Contacts</strong><p>GR : +30 69 89 43 16 18<br />CI : +225 [À compléter]</p></div>
-      <div><strong class="gold">Adresse provisoire</strong><p>Riviera / Zone Logistique Abidjan (à remplacer par bail CEPICI)</p></div>
-    </div>
-  </footer>
+      <div class="hero-content">
+        <svg class="crest" viewBox="0 0 140 140" aria-label="Emblème Astra Agro Trade">
+          <circle cx="70" cy="70" r="62" fill="#18221e" stroke="#c69c3a" stroke-width="3" />
+          <path fill="none" stroke="#e7d4ae" stroke-width="2.5" stroke-dasharray="6 4" d="M26 98 A50 50 0 1 1 114 98" />
+          <path fill="#e7d4ae" d="M40 88c7 0 12-9 17-22 5-14 14-27 29-27 11 0 17 8 23 14 5-7 13-12 23-12l-5 10c-6 0-11 4-15 11l14 4c4 1 7 5 7 9 0 4-3 7-7 8l-6 1v22h-8V85H79v22h-8V86H55v21h-8V89l-7 3z" />
+        </svg>
+
+        <div>
+          <p class="hero-kicker" id="i18n-kicker">Côte d'Ivoire → Golfe · Jebel Ali · Dossier B2B</p>
+          <h1 id="i18n-title">Nutrition cameline &amp; matières premières calibrées</h1>
+          <p class="hero-lead" id="i18n-lead">
+            Un comptoir d'exportation structuré autour de la traçabilité par lot, du contrôle laboratoire et de la rigueur multilingue.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <main class="book-sheet">
+      <h2 id="i18n-sec1-title">I. Pourquoi Astra Agro Trade se distingue des géants du volume</h2>
+      <p class="dropcap" id="i18n-p1">
+        Les grands négociants mondiaux vendent d'abord des tonnages standardisés, des chaînes longues et des arbitrages anonymes. Astra Agro Trade a fait le choix inverse : intervenir comme un partenaire de spécialité entre les coopératives agricoles de Côte d'Ivoire et les acheteurs exigeants du Golfe. Chaque expédition est pensée comme un dossier complet, vérifiable et documenté avant embarquement.
+      </p>
+      <p id="i18n-p2">
+        Notre ancrage européen (FR, EN, EL, IT) et notre coordination arabophone (AR) réduisent les frictions contractuelles, techniques et portuaires entre l'origine d'Abidjan et la plateforme de Jebel Ali.
+      </p>
+
+      <div class="diff-grid">
+        <div class="diff-card">
+          <h3>Traçabilité par lot</h3>
+          <p>Origine coopérative identifiée, humidité contrôlée (&lt; 12 %), suivi des analyses aflatoxines et mycotoxines avant empotage.</p>
+        </div>
+        <div class="diff-card">
+          <h3>Modèle 50 / 50 coopératives</h3>
+          <p>Partenariat structuré avec les producteurs locaux pour sécuriser la régularité des récoltes plutôt que la chasse au spot.</p>
+        </div>
+        <div class="diff-card">
+          <h3>Exécution FOB Abidjan → Jebel Ali</h3>
+          <p>Préparation documentaire, incoterms clairs, lettres de crédit encadrées et communication directe sans intermédiaires opaques.</p>
+        </div>
+      </div>
+
+      <h2 style="margin-top: 30px;">II. Architecture en 20 chapitres (lecture continue)</h2>
+      <div class="chapters-grid" id="chapters-container"></div>
+    </main>
+
+    <section class="audit-box">
+      <h2>III. Audit Bridge — Emplacements médias &amp; preuves</h2>
+      <p style="margin: 0; color: #dcd4c4;">
+        Dépose tes fichiers dans le dépôt GitHub (ou remplace les liens) pour alimenter les preuves de chaque lot sans alourdir la lecture :
+      </p>
+      <div class="audit-slots">
+        <div class="slot">
+          <strong>Photos &amp; filigrane chameau</strong>
+          <code>assets/camel-bg.webp</code>
+        </div>
+        <div class="slot">
+          <strong>Vidéos d'inspection</strong>
+          <code>assets/inspection-lot.mp4</code> (ou lien YouTube/Vimeo)
+        </div>
+        <div class="slot">
+          <strong>Rapports laboratoire</strong>
+          <code>assets/docs/coa-lot-01.pdf</code>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <script>
-    const PAGES = [
-      ['p1', '1. Accueil', 'Corridor coopératif Côte d\'Ivoire → Jebel Ali (Dubaï), Abou Dabi & Arabie Saoudite.'],
-      ['p2', '2. Vision', 'Alternative agile et traçable face aux volumes standards des géants.'],
-      ['p3', '3. Corridor', 'Phase 1 : Dubaï (Jebel Ali) • Phase 2 : Abou Dabi • Phase 3 : KSA.'],
-      ['p4', '4. Gammes', '5 gammes calibrées dédiées aux camélidés (fibres, énergie, protéines).'],
-      ['p5', '5. Fourrages', 'Brachiaria & Panicum : balles haute densité, sans corps étrangers.'],
-      ['p6', '6. Manioc & Son', 'Son/brisures de riz et résidus de manioc séchés (< 12 % humidité).'],
-      ['p7', '7. Tourteaux', 'Coton, palmiste, soja selon disponibilité et traçabilité OGM/non-OGM.'],
-      ['p8', '8. Labo & Santé', 'Contrôle humidité, aflatoxines/mycotoxines et certificats par lot.'],
-      ['p9', '9. Coopératives', '2–3 zones partenaires, cahier des charges strict et contrôle à l\'entrée.'],
-      ['p10', '10. Incoterms & L/C', '1–2 conteneurs tests 40 ft, FOB Abidjan / CIF Jebel Ali, L/C irrévocable.'],
-      ['p11', '11. Audit Bridge', 'Passerelle Astra Audit Infrastructure : preuves photo/vidéo horodatées.'],
-      ['p12', '12. Médias & Vidéos', 'Galerie photo + lecteur vidéo MP4 (remplaçable dans assets/).'],
-      ['p13', '13. Contact', 'GR : +30 69 89 43 16 18 • CI : +225 [À ajouter] • Adresse provisoire Abidjan.'],
-      ['p14', '14. Zones CI', 'Nord/Centre (savanes, riz, coton), Ouest, Sud (stockage/empotage).'],
-      ['p15', '15. Specs Labo', 'Seuils d\'acceptation, échantillonnage scellé et traçabilité conteneur.'],
-      ['p16', '16. Douanes & Phyto', 'Certificat phytosanitaire, transitaires agréés et conformité EAU.'],
-      ['p17', '17. Conteneurs 40 ft', 'Plan de chargement, palettes, sacs tissés/big bags et délais.'],
-      ['p18', '18. Modèle 50/50', 'Acompte encadré, vérification qualité et clauses de sécurisation.'],
-      ['p19', '19. FAQ B2B', 'Réponses sur les lots tests, ruptures saisonnières et paiements.'],
-      ['p20', '20. Légal & CEPICI', 'Mentions provisoires à mettre à jour après RCCM, IDU et code export.']
+    const chapters = [
+      "01. Mandat & positionnement",
+      "02. Limites face aux géants",
+      "03. Corridor Abidjan → Jebel Ali",
+      "04. Gamme fourrages & fibres",
+      "05. Manioc & son calibré",
+      "06. Tourteaux & protéines",
+      "07. Seuil d'humidité (< 12 %)",
+      "08. Aflatoxines & mycotoxines",
+      "09. Protocole d'échantillonnage",
+      "10. Coopératives & modèle 50/50",
+      "11. Stockage sec & ventilation",
+      "12. Empotage conteneur",
+      "13. Incoterms FOB & CIF",
+      "14. Lettres de crédit (L/C)",
+      "15. Conformité douanière CI",
+      "16. Entrée portuaire Émirats",
+      "17. Audit Bridge photo/vidéo",
+      "18. Chaîne de certificats (COA)",
+      "19. Bureau multilingue FR/EN/AR/EL/IT",
+      "20. Contrat cadre & essais"
     ];
 
-    const navEl = document.getElementById('navButtons');
-    const containerEl = document.getElementById('pagesContainer');
-
-    PAGES.forEach(([id, title, desc], i) => {
-      const btn = document.createElement('button');
-      btn.className = 'page-btn' + (i === 0 ? ' active' : '');
-      btn.textContent = title;
-      btn.dataset.page = id;
-      btn.onclick = () => showPage(id);
-      navEl.appendChild(btn);
-
-      const sec = document.createElement('section');
-      sec.className = 'page' + (i === 0 ? ' active' : '');
-      sec.id = 'page-' + id;
-      sec.innerHTML = `
-        <div class="card">
-          <span class="badge">Page ${i + 1} / 20</span>
-          <h2>${title}</h2>
-          <p>${desc}</p>
-        </div>
-        ${id === 'p12' ? `
-        <div class="card grid-2">
-          <div>
-            <h3>Ajouter / modifier une photo (aperçu local)</h3>
-            <input type="file" accept="image/*" onchange="previewMedia(event, 'imgPreview', 'img')" />
-            <img id="imgPreview" class="media-preview" src="assets/entrepot-balles.jpg" alt="Aperçu photo" onerror="this.style.background='#dfd5c0'" />
-          </div>
-          <div>
-            <h3>Ajouter / modifier une vidéo (aperçu local)</h3>
-            <input type="file" accept="video/*" onchange="previewMedia(event, 'vidPreview', 'video')" />
-            <video id="vidPreview" controls preload="metadata"><source src="assets/inspection-lot.mp4" type="video/mp4" /></video>
-          </div>
-        </div>` : ''}
+    const container = document.getElementById("chapters-container");
+    chapters.forEach((label, idx) => {
+      const det = document.createElement("details");
+      det.className = "chapter";
+      det.innerHTML = `
+        <summary>${label}</summary>
+        <p>Chapitre ${idx + 1} du dossier Astra Agro Trade : spécifications techniques, points de contrôle et pièces justificatives rattachées au lot.</p>
       `;
-      containerEl.appendChild(sec);
+      container.appendChild(det);
     });
 
-    function showPage(id) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + id)?.classList.add('active');
-      document.querySelectorAll('.page-btn').forEach(b => b.classList.toggle('active', b.dataset.page === id));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function setLang(lang) {
-      document.documentElement.lang = lang;
-      document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      ['fr', 'en', 'ar'].forEach(l => document.getElementById('btn-' + l).classList.toggle('active', l === lang));
-    }
-    function previewMedia(e, targetId, type) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      const el = document.getElementById(targetId);
-      if (type === 'img') el.src = url;
-      else { el.src = url; el.load(); }
-    }
+    const copy = {
+      fr: {
+        dir: "ltr",
+        kicker: "Côte d'Ivoire → Golfe · Jebel Ali · Dossier B2B",
+        title: "Nutrition cameline & matières premières calibrées",
+        lead: "Un comptoir d'exportation structuré autour de la traçabilité par lot, du contrôle laboratoire et de la rigueur multilingue.",
+        sec1: "I. Pourquoi Astra Agro Trade se distingue des géants du volume",
+        p1: "Les grands négociants mondiaux vendent d'abord des tonnages standardisés, des chaînes longues et des arbitrages anonymes. Astra Agro Trade a fait le choix inverse : intervenir comme un partenaire de spécialité entre les coopératives agricoles de Côte d'Ivoire et les acheteurs exigeants du Golfe.",
+        p2: "Notre ancrage européen (FR, EN, EL, IT) et notre coordination arabophone (AR) réduisent les frictions contractuelles, techniques et portuaires entre l'origine d'Abidjan et la plateforme de Jebel Ali."
+      },
+      en: {
+        dir: "ltr",
+        kicker: "Côte d'Ivoire → Gulf · Jebel Ali · B2B Dossier",
+        title: "Camel Nutrition & Calibrated Feedstocks",
+        lead: "An export desk built on lot-level traceability, laboratory verification, and multilingual execution.",
+        sec1: "I. How Astra Agro Trade Differs from Volume Giants",
+        p1: "Global commodity giants prioritize standardized tonnage and anonymous chains. Astra Agro Trade operates as a specialist desk connecting Côte d'Ivoire cooperatives with Gulf buyers who require verifiable lot integrity.",
+        p2: "European desk fluency (FR, EN, EL, IT) paired with Arabic coordination (AR) reduces commercial and port friction from Abidjan to Jebel Ali."
+      },
+      ar: {
+        dir: "rtl",
+        kicker: "ساحل العاج → الخليج · جبل علي · ملف B2B",
+        title: "تغذية الإبل والمواد الأولية المعايرة",
+        lead: "مكتب تصدير قائم على تتبع الدفعات والفحص المخبري والتنسيق متعدد اللغات.",
+        sec1: "أولاً: كيف تتميز أسترا أغرو تريد عن شركات الحجم الكبرى",
+        p1: "تركز شركات السلع الكبرى على الكميات النمطية، بينما تعتمد أسترا أغرو تريد نهجاً تخصصياً يربط تعاونيات ساحل العاج بمشتري الخليج وفق ملفات فنية موثقة.",
+        p2: "الخبرة الأوروبية (FR, EN, EL, IT) مع التنسيق العربي (AR) تقلل فجوات التعاقد والشحن بين أبيدجان وجبل علي."
+      }
+    };
+
+    document.querySelectorAll(".lang-bar button[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.lang;
+        const t = copy[lang];
+        document.documentElement.dir = t.dir;
+        document.documentElement.lang = lang;
+        document.querySelectorAll(".lang-bar button[data-lang]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("i18n-kicker").textContent = t.kicker;
+        document.getElementById("i18n-title").textContent = t.title;
+        document.getElementById("i18n-lead").textContent = t.lead;
+        document.getElementById("i18n-sec1-title").textContent = t.sec1;
+        document.getElementById("i18n-p1").textContent = t.p1;
+        document.getElementById("i18n-p2").textContent = t.p2;
+      });
+    });
   </script>
 </body>
 </html>
